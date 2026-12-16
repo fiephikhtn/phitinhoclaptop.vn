@@ -1,6 +1,7 @@
 'use client';
 
 import { useLanguage } from '../lang/LanguageProvider';
+import { USFlagIcon, VietnamFlagIcon } from './NavIcons';
 
 export default function LanguageSwitcher() {
   const { lang, setLang, t } = useLanguage();
@@ -15,7 +16,7 @@ export default function LanguageSwitcher() {
         title={t.language.vi}
         onClick={() => setLang('vi')}
       >
-        VN
+        <VietnamFlagIcon />
       </button>
       <button
         type="button"
@@ -25,7 +26,7 @@ export default function LanguageSwitcher() {
         title={t.language.en}
         onClick={() => setLang('en')}
       >
-        EN
+        <USFlagIcon />
       </button>
     </div>
   );

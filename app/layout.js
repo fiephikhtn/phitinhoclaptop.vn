@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import BackToTop from '../components/BackToTop';
+import DocumentTitle from '../components/DocumentTitle';
 import Calendar from '../components/Calendar';
 import { LanguageProvider } from '../lang/LanguageProvider';
 
@@ -54,10 +55,17 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/images/logo.svg', type: 'image/svg+xml' }],
-    shortcut: '/images/logo.svg',
-    apple: '/images/logo.svg',
+    icon: [
+      { url: '/images/favicon/favicon.ico', sizes: 'any' },
+      { url: '/images/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/images/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/images/favicon/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/images/favicon/icon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/images/favicon/favicon.ico',
+    apple: '/images/favicon/apple-touch-icon.png',
   },
+  manifest: '/images/favicon/site.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'vi_VN',
@@ -67,7 +75,13 @@ export const metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/images/banner.svg',
+        url: '/images/og/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: SITE_NAME,
+      },
+      {
+        url: '/images/og/og-image.svg',
         alt: SITE_NAME,
       },
     ],
@@ -76,7 +90,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: ['/images/banner.svg'],
+    images: ['/images/og/og-image.png'],
   },
 };
 
@@ -104,8 +118,9 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <LanguageProvider>
-          <Header />
+      <LanguageProvider>
+        <DocumentTitle />
+        <Header />
           <div className="page-with-sidebar">
             <main>
               <Breadcrumbs />

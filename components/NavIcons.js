@@ -73,3 +73,31 @@ export function DeviceNavIcon() {
     </svg>
   );
 }
+
+export function VietnamFlagIcon() {
+  return (
+    <svg className="lang-flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false">
+      <rect width="30" height="20" fill="#da251d" />
+      <polygon points="15,3.8 16.5,8 20.9,8.1 17.4,10.8 18.6,15 15,12.5 11.4,15 12.6,10.8 9.1,8.1 13.5,8" fill="#ffde00" />
+    </svg>
+  );
+}
+
+export function USFlagIcon() {
+  return (
+    <svg className="lang-flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false">
+      <rect width="30" height="20" fill="#ffffff" />
+      <path d="M0 0h30v1.54H0zM0 3.08h30v1.54H0zM0 6.16h30v1.54H0zM0 9.24h30v1.54H0zM0 12.32h30v1.54H0zM0 15.4h30v1.54H0zM0 18.48h30v1.52H0z" fill="#b22234" />
+      <rect width="12" height="10.78" fill="#3c3b6e" />
+      <g fill="#ffffff">
+        {[0, 1, 2, 3, 4].map((row) =>
+          [0, 1, 2, 3, 4, 5]
+            .filter((col) => row % 2 === 0 || col < 5)
+            .map((col) => (
+              <circle key={`${row}-${col}`} cx={1.5 + col * 1.9 + (row % 2 ? 0.95 : 0)} cy={1.6 + row * 2.1} r="0.65" />
+            )),
+        )}
+      </g>
+    </svg>
+  );
+}

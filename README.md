@@ -8,3 +8,12 @@
    Back up your old index.html first; it will be replaced.
 
 Edit lessons in `data/classes.js`. Store static image assets in `public/images/` and reference them from the site as `/images/filename.svg`. After any change, run `npm run build` and upload `out/` again.
+
+## Open Graph (social share images)
+
+Share previews (Facebook, Zalo, LinkedIn, X/Twitter, etc.) use the images in `public/images/og/`:
+
+- `og-image.png` (1200×630) — primary `og:image` and Twitter card image
+- `og-image.svg` — vector version, also listed under `og:image`
+
+They are wired in `app/layout.js` (`openGraph.images` and `twitter.images`). To change the share image, replace these files (keep the same names and 1200×630 size), then run `npm run build` and re-upload `out/`. Social platforms cache previews — use their URL debuggers (e.g. the Facebook Sharing Debugger) to force a refresh after deploying.
