@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /search/
+
+Sitemap: https://phitinhoclaptop.info/sitemap.xml

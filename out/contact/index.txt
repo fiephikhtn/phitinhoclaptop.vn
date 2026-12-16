@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:I[5259,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"LanguageProvider"]
+3:I[6778,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"default"]
+4:I[8876,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"default"]
+5:I[9766,[],""]
+6:I[8924,[],""]
+7:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-49c8fd4eb76ba57e.js"],""]
+8:I[2884,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"default"]
+9:I[5847,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"default"]
+a:I[8213,["619","static/chunks/619-ba102abea3e3d0e4.js","239","static/chunks/239-6614e9f07c78a9e3.js","873","static/chunks/873-805c24fafafb7656.js","177","static/chunks/app/layout-158ced718a8758d0.js"],"default"]
+b:I[8976,["977","static/chunks/app/contact/page-9e2298d0cd37ad89.js"],"default"]
+c:I[4431,[],"OutletBoundary"]
+e:I[5278,[],"AsyncMetadataOutlet"]
+10:I[4431,[],"ViewportBoundary"]
+12:I[4431,[],"MetadataBoundary"]
+13:"$Sreact.suspense"
+15:I[7150,[],""]
+:HL["/_next/static/css/a07faa4fbe4f595e.css","style"]
+0:{"P":null,"b":"LHIyD050TosIawvJrj5E6","p":"","c":["","contact",""],"i":false,"f":[[["",{"children":["contact",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a07faa4fbe4f595e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"vi","className":"__variable_beb3bc","children":["$","body",null,{"children":["$","$L2",null,{"children":[["$","$L3",null,{}],["$","div",null,{"className":"page-with-sidebar","children":[["$","main",null,{"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":["This class does not exist. ",["$","$L7",null,{"href":"/","children":"Go back home"}],"."]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],["$","aside",null,{"className":"page-sidebar","aria-label":"Lịch","children":["$","$L8",null,{}]}]]}],["$","$L9",null,{}],["$","$La",null,{}]]}]}]}]]}],{"children":["contact",["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":[[["$","section",null,{"className":"hero","children":[["$","h1",null,{"children":"Liên hệ"}],["$","p",null,{"children":["Gửi email cho chúng tôi tại"," ",["$","a",null,{"href":"mailto:dtphi.khtn@gmail.com","children":"dtphi.khtn@gmail.com"}]," ","hoặc gọi ",["$","a",null,{"href":"tel:0779860942","children":"0779860942"}],". Điền biểu mẫu dưới đây, ứng dụng email của bạn sẽ mở với tiêu đề và nội dung đã soạn sẵn."]}]]}],["$","$Lb",null,{}]],null,["$","$Lc",null,{"children":["$Ld",["$","$Le",null,{"promise":"$@f"}]]}]]}],{},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$L10",null,{"children":"$L11"}],null],["$","$L12",null,{"children":["$","div",null,{"hidden":true,"children":["$","$13",null,{"fallback":null,"children":"$L14"}]}]}]]}],false]],"m":"$undefined","G":["$15",[]],"s":false,"S":true}
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+d:null
+f:{"metadata":[["$","title","0",{"children":"Liên hệ | Technology Class"}],["$","meta","1",{"name":"description","content":"Gửi email liên hệ với cửa hàng Đặng Thành Phi."}]],"error":null,"digest":"$undefined"}
+14:"$f:metadata"
