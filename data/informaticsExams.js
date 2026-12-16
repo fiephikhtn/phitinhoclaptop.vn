@@ -28,6 +28,12 @@ const exam1En = [
 
 const exam1Vi = [
   {
+    question: 'Đâu là vật thuộc về tự nhiên?',
+    imageOptions: ['/images/quiz/car.svg', '/images/quiz/tree.svg', '/images/quiz/blender.svg'],
+    imageAlt: ['Xe ô tô', 'Cây', 'Máy xay sinh tố'],
+    answer: 1,
+  },
+  {
     question: 'Thư mục chủ yếu dùng để làm gì?',
     options: ['Sắp xếp tệp', 'Gõ một câu', 'Tắt màn hình'],
     answer: 0,

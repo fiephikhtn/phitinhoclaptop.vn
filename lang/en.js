@@ -53,9 +53,9 @@ export const en = {
   },
   footer: {
     tagline: 'Repair - sales Laptop - Technology',
-    license: 'Business registration license no.',
-    taxId: 'Tax ID',
-    updating: 'Updating',
+    license: 'BRL no:',
+    taxId: 'Tax ID:',
+    updating: '083193006993',
     contactHeading: 'Contact',
     openMaps: 'Open in Google Maps',
     mapTitle: 'Map to the laptop repair shop',

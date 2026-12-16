@@ -15,8 +15,8 @@ const beVietnamPro = Be_Vietnam_Pro({
   variable: '--font-be-vietnam',
 });
 
-const SITE_URL = 'https://phitinhoclaptop.info';
-const SITE_NAME = 'Đặng Phi Tin học Laptop';
+const SITE_URL = 'https://phitinhoclaptop.info.vn';
+const SITE_NAME = 'Đặng Phi - Tin học - Laptop';
 const SITE_DESCRIPTION = 'Đặng Phi chia sẻ kiến thức tin học cho học sinh tham khảo và dịch vụ sửa chửa mua bán laptop.';
 
 export const metadata = {
@@ -69,19 +69,19 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'vi_VN',
-    url: '/',
+    url: SITE_URL,
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/images/og/og-image.png',
+        url: `${SITE_URL}/images/og/og-image.png`,
         width: 1200,
         height: 630,
         alt: SITE_NAME,
       },
       {
-        url: '/images/og/og-image.svg',
+        url: `${SITE_URL}/images/og/og-image.svg`,
         alt: SITE_NAME,
       },
     ],
@@ -90,7 +90,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: ['/images/og/og-image.png'],
+    images: [`${SITE_URL}/images/og/og-image.png`],
   },
 };
 

@@ -53,9 +53,9 @@ export const vi = {
   },
   footer: {
     tagline: 'Sửa chữa - mua bán Laptop - Tin học',
-    license: 'Giấy phép đăng ký kinh doanh số',
-    taxId: 'Mã số thuế',
-    updating: 'Đang cập nhật',
+    license: 'GPĐKKD số',
+    taxId: 'MST',
+    updating: '083193006993',
     contactHeading: 'Liên hệ',
     openMaps: 'Mở trong Google Maps',
     mapTitle: 'Bản đồ đến cửa hàng sửa Laptop',

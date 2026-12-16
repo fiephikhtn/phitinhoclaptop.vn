@@ -11,6 +11,8 @@
   --line: #3a5265;
   --header: #0e4a4d;
   --shadow: 0 12px 30px rgb(38 56 74 / 7%);
+  --quiz-correct: #1e7a3c;
+  --quiz-wrong: #b3402e;
 }
 
 * {
@@ -318,8 +320,8 @@ header .lang-button:focus-visible {
 .main-nav > a[aria-current="page"],
 .nav-dropdown summary.is-active {
   color: #17283b;
-  background: var(--hl);
-  border-color: var(--hl);
+  background: #c9b186;
+  border-color: #c9b186;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 45%),
     0 4px 12px rgb(9 32 40 / 25%);
@@ -350,7 +352,7 @@ header .lang-button:focus-visible {
   width: 12px;
   height: 12px;
   margin-left: 2px;
-  transition: transform 160ms ease;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nav-dropdown[open] .nav-dropdown-icon {
@@ -402,6 +404,20 @@ header .lang-button:focus-visible {
   border-top: 3px solid var(--hl);
   border-radius: 12px;
   box-shadow: var(--shadow);
+  transform-origin: 0 0;
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease;
+}
+
+.nav-dropdown:not([open]) .nav-dropdown-menu {
+  transform: scale(0.92);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.18s ease;
 }
 
 .nav-dropdown-menu::before {
@@ -584,7 +600,7 @@ main {
 }
 
 .calendar-title {
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   text-transform: capitalize;
 }
 
@@ -600,6 +616,7 @@ main {
   padding: 0;
   color: var(--ink);
   font: inherit;
+  font-size: 0.8rem;
   font-weight: 800;
   line-height: 1;
   background: var(--bg);
@@ -626,7 +643,7 @@ main {
 
 .calendar-week span {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 800;
   text-align: center;
 }
@@ -640,7 +657,7 @@ main {
   padding: 0;
   color: var(--ink);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   background: transparent;
   border: 2px solid transparent;
   border-radius: 10px;
@@ -688,7 +705,7 @@ main {
 .calendar-selected {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-align: center;
   text-transform: capitalize;
 }
@@ -696,9 +713,10 @@ main {
 .calendar-today {
   width: 100%;
   margin-top: 12px;
-  padding: 9px 16px;
+  padding: 7px 14px;
   color: #17283b;
   font: inherit;
+  font-size: 0.85rem;
   font-weight: 800;
   background: var(--hl);
   border: 1px solid rgb(23 40 59 / 15%);
@@ -1347,6 +1365,17 @@ main {
   text-underline-offset: 3px;
 }
 
+.lesson:has(> .subject-link) {
+  padding: 0;
+}
+
+.lesson:has(> .subject-link) > .subject-link {
+  display: block;
+  padding: 16px 18px;
+  margin: 0;
+  border-radius: inherit;
+}
+
 .lesson-summary {
   display: flex;
   align-items: center;
@@ -1519,6 +1548,11 @@ main {
   margin-left: 8px;
 }
 
+.info-tip:hover,
+.info-tip:focus-within {
+  z-index: 70;
+}
+
 .info-tip-button {
   display: grid;
   place-items: center;
@@ -1544,11 +1578,13 @@ main {
 
 .info-tip-popup {
   position: absolute;
-  bottom: calc(100% + 8px);
+  top: calc(100% + 8px);
   left: 50%;
-  z-index: 30;
+  z-index: 70;
   width: max-content;
   max-width: min(320px, 80vw);
+  max-height: min(50vh, 300px);
+  overflow-y: auto;
   padding: 12px 14px;
   color: var(--ink);
   font-size: 0.85rem;
@@ -1626,10 +1662,47 @@ main {
   accent-color: var(--accent);
 }
 
+.quiz-option-image {
+  width: 130px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.quiz-option input:checked + .quiz-option-image,
+.quiz-option input:checked ~ .quiz-option-image {
+  border-color: var(--quiz-correct);
+}
+
+.quiz-option input.quiz-input--selected-wrong:checked + .quiz-option-image,
+.quiz-option input.quiz-input--selected-wrong:checked ~ .quiz-option-image {
+  border-color: var(--quiz-wrong);
+}
+
+.quiz-option input.quiz-input--selected-correct:checked,
+.quiz-option input.quiz-input--correct:checked {
+  accent-color: var(--quiz-correct);
+}
+
+.quiz-option input.quiz-input--selected-wrong:checked {
+  accent-color: var(--quiz-wrong);
+}
+
 .quiz-feedback {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.quiz-feedback--correct {
+  color: var(--quiz-correct);
+}
+
+.quiz-feedback--wrong {
+  color: var(--quiz-wrong);
 }
 
 .word-problem-answer {
@@ -1664,6 +1737,7 @@ main {
 .quiz-actions,
 .quiz-result {
   padding: 16px 18px;
+  text-align: center;
   background: var(--card);
   border: 1px solid var(--grid);
   border-radius: 12px;
@@ -1678,6 +1752,22 @@ main {
 
 .quiz-result h2 {
   margin-bottom: 6px;
+}
+
+.quiz-result h2.quiz-result-score--correct {
+  color: var(--quiz-correct);
+}
+
+.quiz-result h2.quiz-result-score--wrong {
+  color: var(--quiz-wrong);
+}
+
+.quiz-result p.quiz-result-hint--correct {
+  color: var(--quiz-correct);
+}
+
+.quiz-result p.quiz-result-hint--wrong {
+  color: var(--quiz-wrong);
 }
 
 .quiz-button {
@@ -1700,6 +1790,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 

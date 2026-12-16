@@ -77,12 +77,25 @@ export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, p
           <legend>
             {questionIndex + 1}. {item.question}
           </legend>
-          {item.options.map((option, optionIndex) => {
+          {(item.imageOptions ?? item.options).map((option, optionIndex) => {
             const isCorrect = optionIndex === item.answer;
             const isSelected = answers[questionIndex] === optionIndex;
             let feedback = '';
-            if (submitted && isSelected) feedback = isCorrect ? t.quiz.correct : t.quiz.notQuite;
-            if (submitted && !isSelected && isCorrect) feedback = t.quiz.correctAnswer;
+            let feedbackType = '';
+            let inputType = '';
+            if (submitted && isSelected) {
+              feedback = isCorrect ? t.quiz.correct : t.quiz.notQuite;
+              feedbackType = isCorrect ? 'correct' : 'wrong';
+              inputType = isCorrect ? 'selected-correct' : 'selected-wrong';
+            } else if (submitted && !isSelected && isCorrect) {
+              feedback = t.quiz.correctAnswer;
+              feedbackType = 'correct';
+              inputType = 'correct';
+            }
+
+            const isImageQuiz = Array.isArray(item.imageOptions) && item.imageOptions.length > 0;
+            const optionAlt = item.imageAlt?.[optionIndex] || item.option || '';
+            const optionValue = isImageQuiz ? item.imageOptions[optionIndex] : item.option;
 
             return (
               <label className="quiz-option" key={option}>
@@ -90,11 +103,16 @@ export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, p
                   type="radio"
                   name={`question-${questionIndex}`}
                   value={optionIndex}
+                  className={`quiz-input quiz-input--${inputType}`}
                   checked={isSelected}
                   onChange={() => setAnswers((current) => ({ ...current, [questionIndex]: optionIndex }))}
                 />
-                <span>{option}</span>
-                {feedback && <span className="quiz-feedback">{feedback}</span>}
+                {isImageQuiz ? (
+                  <img src={optionValue} alt={optionAlt} className="quiz-option-image" />
+                ) : (
+                  <span>{option}</span>
+                )}
+                {feedback && <span className={`quiz-feedback quiz-feedback--${feedbackType}`}>{feedback}</span>}
               </label>
             );
           })}
@@ -143,8 +161,8 @@ export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, p
         </div>
       ) : (
         <div className="quiz-result" role="status">
-          <h2>{formatText(t.quiz.scoreTitle, { score, total: questions.length })}</h2>
-          <p>{score === questions.length ? t.quiz.excellent : t.quiz.retryHint}</p>
+          <h2 className={score === questions.length ? 'quiz-result-score--correct' : 'quiz-result-score--wrong'}>{formatText(t.quiz.scoreTitle, { score, total: questions.length })}</h2>
+          <p className={score === questions.length ? 'quiz-result-hint--correct' : 'quiz-result-hint--wrong'}>{score === questions.length ? t.quiz.excellent : t.quiz.retryHint}</p>
           <button className="quiz-button" type="button" onClick={handleRetry}>
             {t.quiz.tryAgain}
           </button>

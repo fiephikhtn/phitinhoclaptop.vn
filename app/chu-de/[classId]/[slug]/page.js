@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MultipleChoiceQuiz } from '../../../../components/HTMLQuiz';
 import { CLASSES, CLASS_IDS } from '../../../../data/classes';
-import { INFORMATICS_QUESTIONS } from '../../../../data/informaticsQuestions';
+import { getInformaticsQuestionsForClass } from '../../../../data/informaticsQuestions';
 import {
   MATHEMATICS_TOPICS_BY_CLASS,
   MATHEMATICS_QUESTIONS_BY_CLASS,
@@ -64,7 +64,7 @@ export default async function ClassSubjectPage({ params }) {
           </section>
           <CollapsibleLesson listItem={false} title={<><LangText textKey="subjects.informaticsQuiz" /><InfoTip textKey="subjects.practiceInfo" labelKey="subjects.practiceInfoLabel" /></>}>
             <LangText as="p" textKey="subjects.informaticsQuizHint" />
-            <MultipleChoiceQuiz questions={INFORMATICS_QUESTIONS} pageSize={1} />
+            <MultipleChoiceQuiz questions={getInformaticsQuestionsForClass(classId)} pageSize={1} />
           </CollapsibleLesson>
         </>
       )}

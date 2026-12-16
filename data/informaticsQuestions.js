@@ -1,4 +1,4 @@
-const en = [
+const defaultEn = [
   {
     question: 'What is a folder used for?',
     options: ['Organizing files', 'Typing letters', 'Showing pictures'],
@@ -26,7 +26,7 @@ const en = [
   },
 ];
 
-const vi = [
+const defaultVi = [
   {
     question: 'Thư mục dùng để làm gì?',
     options: ['Sắp xếp tệp', 'Gõ chữ', 'Hiển thị hình ảnh'],
@@ -54,4 +54,508 @@ const vi = [
   },
 ];
 
-export const INFORMATICS_QUESTIONS = { vi, en };
+export const INFORMATICS_QUESTIONS = { vi: defaultVi, en: defaultEn };
+
+export const INFORMATICS_QUESTIONS_BY_CLASS = {
+  1: {
+    en: [
+      {
+        question: 'Which part shows pictures and words on the screen?',
+        options: ['Monitor', 'Mouse', 'Keyboard'],
+        answer: 0,
+      },
+      {
+        question: 'Which part do you use to type letters?',
+        options: ['Printer', 'Keyboard', 'Speaker'],
+        answer: 1,
+      },
+      {
+        question: 'Which device moves the pointer on the screen?',
+        options: ['Mouse', 'Monitor', 'Printer'],
+        answer: 0,
+      },
+      {
+        question: 'What do you press to turn on the computer?',
+        options: ['The mouse cable', 'The power button', 'The keyboard'],
+        answer: 1,
+      },
+      {
+        question: 'Where should your eyes look when using a computer?',
+        options: ['At the floor', 'At the ceiling', 'At the screen from a comfortable distance'],
+        answer: 2,
+      },
+      {
+        question: 'Which type of computer is usually placed fixed on a desk?',
+        options: ['PC (desktop: screen, case, keyboard)', 'Laptop', 'Tablet'],
+        answer: 0,
+      },
+    ],
+    vi: [
+      {
+        question: 'Bộ phận nào hiển thị hình ảnh và chữ trên màn hình?',
+        options: ['A. Màn hình', 'B. Con chuột', 'C. Bàn phím'],
+        answer: 0,
+      },
+      {
+        question: 'Bạn dùng bộ phận nào để gõ chữ?',
+        options: ['A. Máy in', 'B. Bàn phím', 'C. Loa'],
+        answer: 1,
+      },
+      {
+        question: 'Thiết bị nào di chuyển con trỏ trên màn hình?',
+        options: ['A. Con chuột', 'B. Màn hình', 'C. Máy in'],
+        answer: 0,
+      },
+      {
+        question: 'Bạn bấm vào đâu để khởi động máy tính?',
+        options: ['A. Dây chuột', 'B. Nút nguồn', 'C. Bàn phím'],
+        answer: 1,
+      },
+      {
+        question: 'Khi dùng máy tính, mắt bạn nên nhìn ở đâu?',
+        options: ['A. Xuống sàn', 'B. Lên trần nhà', 'C. Vào màn hình ở khoảng cách thoải mái'],
+        answer: 2,
+      },
+      {
+        question: 'Với sự trợ giúp của máy tính, em có thể làm gì?',
+        options: ['A. Học vẽ', 'B. Liên lạc với bạn bè', 'C. Cả A và B đều đúng'],
+        answer: 2,
+      },
+      {
+        question: 'Bàn phím dùng để làm gì?',
+        options: ['A. Vẽ chữ', 'B. Gõ chữ', 'C. Tô chữ'],
+        answer: 1,
+      },
+      {
+        question: 'Thao tác nhấn và giữ chuột, di chuyển chuột đến vị trí cần thiết thì thả ra là thao tác?',
+        options: ['A. Di chuyển chuột', 'B. Nháy chuột', 'C. Kéo thả chuột'],
+        answer: 2,
+      },
+      {
+        question: 'Thao tác nhấn nhanh hai lần liên tiếp vào nút trái chuột rồi thả ra là thao tác?',
+        options: ['A. Nháy đúp chuột', 'B. Nháy chuột', 'C. Kéo thả chuột'],
+        answer: 0,
+      },
+      {
+        question: 'Chuột máy tính có những bộ phận nào ?',
+        options: ['A. Nút nguồn, nút âm lượng và dây sạc', 'B. Phím số, phím chữ, phím mũi tên', 'C. Nút chuột trái, nút chuột phải và nút cuộn.'],
+        answer: 2,
+      },
+      {
+        question: 'Muốn vẽ đoạn nằm ngang hoặc thẳng đứng, em nhấn giữ phím nào trong khi kéo thả chuột ?',
+        options: ['A. Ctrl', 'B. Shift', 'C. Caps lock'],
+        answer: 1,
+      },
+    ],
+  },
+  2: {
+    en: [
+      {
+        question: 'How many buttons does a mouse usually have?',
+        options: ['A. One', 'B. Two', 'C. Five'],
+        answer: 1,
+      },
+      {
+        question: 'What does a double-click usually do?',
+        options: ['A. Opens a file or program', 'B. Turns off the screen', 'C. Prints a page'],
+        answer: 0,
+      },
+      {
+        question: 'Which mouse button do you use most often to choose things?',
+        options: ['A. Right button', 'B. Scroll wheel only', 'C. Left button'],
+        answer: 2,
+      },
+      {
+        question: 'What is the arrow you move on the screen called?',
+        options: ['A. Icon', 'B. Pointer', 'C. Folder'],
+        answer: 1,
+      },
+      {
+        question: 'What is a small picture on the desktop that opens a program?',
+        options: ['A. Icon', 'B. Folder', 'C. File'],
+        answer: 0,
+      },
+    ],
+    vi: [
+      {
+        question: 'Con chuột thường có mấy nút bấm?',
+        options: ['A. Một', 'B. Hai', 'C. Năm'],
+        answer: 1,
+      },
+      {
+        question: 'Nháy đúp chuột thường dùng để làm gì?',
+        options: ['A. Mở một tệp hoặc chương trình', 'B. Tắt màn hình', 'C. In một trang'],
+        answer: 0,
+      },
+      {
+        question: 'Nút chuột nào dùng nhiều nhất để chọn?',
+        options: ['A. Nút phải', 'B. Chỉ vòng lăn', 'C. Nút trái'],
+        answer: 2,
+      },
+      {
+        question: 'Mũi tên bạn di chuyển trên màn hình gọi là gì?',
+        options: ['A. Biểu tượng', 'B. Con trỏ', 'C. Thư mục'],
+        answer: 1,
+      },
+      {
+        question: 'Hình ảnh nhỏ trên màn hình nền dùng để mở chương trình gọi là gì?',
+        options: ['A. Biểu tượng', 'B. Thư mục', 'C. Tệp'],
+        answer: 0,
+      },
+      {
+        question: 'Máy tính để bàn thường gồm có mấy bộ phận cơ bản ?',
+        options: ['A. 2 bộ phận', 'B. 3 bộ phận', 'C. 4 bộ phận', 'D. 5 bộ phận'],
+        answer: 2,
+      },
+      {
+        question: 'Khi ngồi học với máy tính, khoảng cách từ mắt đến màn hình nên là bao nhiêu ?',
+        options: ['A. 10cm - 20cm', 'B. 50cm - 80cm', 'C. 1 met - 2 met', 'D. Càng gần càng tốt'],
+        answer: 1,
+      },
+      {
+        question: 'Trên bàn phím máy tính, hai phím có gai (F và J) nằm ở hàng phím nào?',
+        options: ['A. Hàng phím trên', 'B. Hàng phím cơ sở', 'C. Hàng phím dưới', 'D. Hàng phím số'],
+        answer: 1,
+      },
+      {
+        question: 'Bộ phận nào được ví như "bộ não" điều khiển mọi hoạt động của máy tính để bàn ?',
+        options: ['A. Thân máy tính (CPU)', 'B. Loa', 'C. Bàn phím', 'D. Màn hình'],
+        answer: 0,
+      },
+      {
+        question: 'Thao tác nháy đúp chuột (nháy chuột trái liên tiếp hai lần nhanh) thường dùng để làm gì ?',
+        options: ['A. Mở một tệp hoặc chương trình trên màn hình', 'B. Tắt màn hình', 'C. In một trang', 'D. Lưu một tệp'],
+        answer: 0,
+      },
+      {
+        question: 'Khi gõ bàn phím bằng hai tay, ngón tay cái của hai bàn tay thường đặt vào phím nào ?',
+        options: ['A. Phím F', 'B. Phím J', 'C. Phím cách (Spacebar)', 'D. Phím Enter'],
+        answer: 2,
+      },
+      {
+        question: 'Trên máy tính, tập (file) và thư mục (folder) khác nhau ở điểm nào dễ hiểu nhất?',
+        options: ['A. Tập là nội dung cụ thể (như bức tranh, bài viết), còn thư mục là nơi chứa và sắp xếp các tập cho gọn', 'B. Tập tin chỉ dùng để chứa thư mục, còn thư mục dùng để gõ chữ', 'C. Thư mục không thể chứa bất kỳ tập nào bên trong', 'D. Tập và thư mục đều là bộ phận cứng nằm bên ngoài bàn phím'],
+        answer: 0,
+      },
+      {
+        question: 'Thao tác nháy chuột phải vào một biểu tượng trên màn hình máy tính thường mở ra điều gì?',
+        options: ['A. Mở ra bảng các lựa chọn thao tác (như mở, đổi tên, xóa...)', 'B. Làm máy tính tự động ngắt kết nối mạng', 'C. Xóa toàn bộ dữ liệu trên ổ đĩa ngay lập tức', 'D. Biến con trỏ chuột thành chữ cái'],
+        answer: 0,
+      },
+      {
+        question: 'Khi gõ chữ có dấu tiếng Việt (kiểu gõ Telex quen thuộc ở tiểu học), để tạo chữ â từ chữ a, em cần gõ thêm chữ gì?',
+        options: ['A. Gõ thêm chữ a (thành aa)', 'B. Gõ thêm chữ w', 'C. Gõ thêm chữ s', 'D. Gõ thêm chữ f'],
+        answer: 0,
+      },
+      {
+        question: 'Khi sử dụng máy tính trong thời gian dài, việc đứng dậy vận động nhẹ nhàng và cho mắt nghỉ ngơi sau khoảng 20–30 phút mang lại lợi ích gì?',
+        options: ['A. Giúp giảm mỏi mắt, đỡ mỏi lưng và giữ sự tập trung tốt hơn', 'B. Làm máy tính chạy nhanh gấp 10 lần', 'C. Giúp không cần phải gõ phím nữa', 'D. Làm máy tính tự động lưu tất cả các tệp đang mở'],
+        answer: 0,
+      },
+      {
+        question: 'Một bạn nhỏ có 4 chiếc bút chì màu: Đỏ, Xanh, Vàng, Tím. Bạn muốn xếp theo thứ tự bảng chữ cái tiếng Việt (Đ, T, V, X). Thứ tự đúng là:',
+        options: ['A. Đỏ – Tím – Vàng – Xanh', 'B. Tím – Vàng – Xanh – Đỏ', 'C. Vàng – Xanh – Đỏ – Tím', 'D. Xanh – Vàng – Tím – Đỏ'],
+        answer: 0,
+      },
+      {
+        question: 'Trên bàn phím có hai phím nhỏ có gai nổi (thường ở phím F và phím J). Gai nổi đó giúp ích gì cho em?',
+        options: ['A. Trang trí cho bàn phím đẹp hơn', 'B. Giúp ngón trỏ hai tay dễ nhận biết vị trí đặt tay mà không cần nhìn xuống bàn phím', 'C. Làm phím bấm kêu to hơn', 'D. Giúp bàn phím tự động gõ chữ'],
+        answer: 1,
+      },
+      {
+        question: 'Nếu em gõ nhầm một chữ cái ngay sau con trỏ soạn thảo và muốn xóa chữ vừa gõ, em thường dùng phím nào?',
+        options: ['A. Phím Backspace (phím xóa lùi)', 'B. Phím cách (Spacebar)', 'C. Phím Enter', 'D. Phím Caps Lock'],
+        answer: 0,
+      },
+    ],
+  },
+  3: {
+    en: [
+      {
+        question: 'Where do you keep your saved drawings on a computer?',
+        options: ['A. In a folder', 'B. On the keyboard', 'C. Inside the monitor'],
+        answer: 0,
+      },
+      {
+        question: 'Which file name is the clearest?',
+        options: ['A. file1', 'B. drawing', 'C. My house drawing'],
+        answer: 2,
+      },
+      {
+        question: 'What happens when you close a document without saving?',
+        options: ['A. Your new changes are lost', 'B. The computer turns off', 'C. The document prints itself'],
+        answer: 0,
+      },
+      {
+        question: 'What does saving a file do?',
+        options: ['A. Deletes your work', 'B. Keeps your work on the computer', 'C. Turns off the screen'],
+        answer: 1,
+      },
+      {
+        question: 'How can you find a saved file later?',
+        options: ['A. Shake the mouse', 'B. Ask the monitor', 'C. Remember the folder you saved it in'],
+        answer: 2,
+      },
+    ],
+    vi: [
+      {
+        question: 'Bạn lưu các bản vẽ của mình ở đâu trên máy tính?',
+        options: ['A. Trong một thư mục', 'B. Trên bàn phím', 'C. Bên trong màn hình'],
+        answer: 0,
+      },
+      {
+        question: 'Tên tệp nào rõ ràng nhất?',
+        options: ['A. tệp1', 'B. bản vẽ', 'C. Bản vẽ ngôi nhà của tôi'],
+        answer: 2,
+      },
+      {
+        question: 'Điều gì xảy ra khi bạn đóng tài liệu mà không lưu?',
+        options: ['A. Những thay đổi mới bị mất', 'B. Máy tính tắt', 'C. Tài liệu tự in ra'],
+        answer: 0,
+      },
+      {
+        question: 'Lưu một tệp có tác dụng gì?',
+        options: ['A. Xóa bài của bạn', 'B. Giữ bài của bạn trên máy tính', 'C. Tắt màn hình'],
+        answer: 1,
+      },
+      {
+        question: 'Làm sao để tìm lại tệp đã lưu sau này?',
+        options: ['A. Lắc con chuột', 'B. Hỏi màn hình', 'C. Nhớ thư mục đã lưu tệp'],
+        answer: 2,
+      },
+    ],
+  },
+  4: {
+    en: [
+      {
+        question: 'Which key makes a space between words?',
+        options: ['A. Spacebar', 'B. Shift', 'C. Caps Lock'],
+        answer: 0,
+      },
+      {
+        question: 'What does Ctrl + S usually do?',
+        options: ['A. Prints the file', 'B. Saves the file', 'C. Deletes the file'],
+        answer: 1,
+      },
+      {
+        question: 'Which device makes a paper copy of a document?',
+        options: ['A. Scanner', 'B. Printer', 'C. Webcam'],
+        answer: 1,
+      },
+      {
+        question: 'What does formatting text change?',
+        options: ['A. The desk', 'B. How the text looks', 'C. The power cable'],
+        answer: 1,
+      },
+      {
+        question: 'Which key deletes the letter before the cursor?',
+        options: ['A. Backspace', 'B. Enter', 'C. Spacebar'],
+        answer: 0,
+      },
+    ],
+    vi: [
+      {
+        question: 'Phím nào tạo khoảng trắng giữa các chữ?',
+        options: ['A. Phím cách', 'B. Phím Shift', 'C. Phím Caps Lock'],
+        answer: 0,
+      },
+      {
+        question: 'Ctrl + S thường dùng để làm gì?',
+        options: ['A. In tệp', 'B. Lưu tệp', 'C. Xóa tệp'],
+        answer: 1,
+      },
+      {
+        question: 'Thiết bị nào in tài liệu ra giấy?',
+        options: ['A. Máy quét', 'B. Máy in', 'C. Webcam'],
+        answer: 1,
+      },
+      {
+        question: 'Định dạng chữ sẽ thay đổi điều gì?',
+        options: ['A. Cái bàn', 'B. Cách chữ hiển thị', 'C. Dây nguồn'],
+        answer: 1,
+      },
+      {
+        question: 'Thao tác nhấn nhanh hai lần liên tiếp vào nút trái chuột rồi thả ra là thao tác?',
+        options: ['A. Nháy đúp chuột', 'B. Nháy chuột', 'C. Kéo thả chuột'],
+        answer: 0,
+      },
+      {
+        question: 'Loại máy tính nào thường được đặt cố định trên bàn?',
+        options: ['Máy tính để bàn (PC: màn hình, thân máy, bàn phím)', 'Máy tính xách tay', 'Máy tính bảng'],
+        answer: 0,
+      },
+    ],
+  },
+  5: {
+    en: [
+      {
+        question: 'What does a printer need to print a document?',
+        options: ['A. Paper and ink', 'B. A song', 'C. A mouse'],
+        answer: 0,
+      },
+      {
+        question: 'You have many photos. What is a good way to organize them?',
+        options: ['A. Delete half of them', 'B. Open them all at once', 'C. Put them in named folders'],
+        answer: 2,
+      },
+      {
+        question: 'Which device copies a paper picture into the computer?',
+        options: ['A. Printer', 'B. Scanner', 'C. Speaker'],
+        answer: 1,
+      },
+      {
+        question: 'Why keep a backup copy of a document?',
+        options: ['A. To make the file heavier', 'B. To keep a safe copy if one is lost', 'C. To hide it from everyone'],
+        answer: 1,
+      },
+      {
+        question: 'What does the Enter key do when you type?',
+        options: ['A. Saves the file', 'B. Turns off typing', 'C. Starts a new line'],
+        answer: 2,
+      },
+    ],
+    vi: [
+      {
+        question: 'Máy in cần gì để in một tài liệu?',
+        options: ['A. Giấy và mực in', 'B. Một bài hát', 'C. Một con chuột'],
+        answer: 0,
+      },
+      {
+        question: 'Bạn có nhiều ảnh. Cách sắp xếp nào là tốt?',
+        options: ['A. Xóa một nửa số ảnh', 'B. Mở tất cả cùng lúc', 'C. Đặt chúng vào các thư mục có tên rõ ràng'],
+        answer: 2,
+      },
+      {
+        question: 'Thiết bị nào sao chép hình trên giấy vào máy tính?',
+        options: ['A. Máy in', 'B. Máy quét', 'C. Loa'],
+        answer: 1,
+      },
+      {
+        question: 'Vì sao nên giữ một bản sao dự phòng của tài liệu?',
+        options: ['A. Để tệp nặng hơn', 'B. Để có bản sao an toàn khi mất một bản', 'C. Để giấu tài liệu với mọi người'],
+        answer: 1,
+      },
+      {
+        question: 'Phím Enter có tác dụng gì khi gõ chữ?',
+        options: ['A. Lưu tệp', 'B. Tắt chế độ gõ', 'C. Xuống một dòng mới'],
+        answer: 2,
+      },
+    ],
+  },
+  6: {
+    en: [
+      {
+        question: 'Where does your Scratch project appear?',
+        options: ['A. On the stage', 'B. In a folder', 'C. On the keyboard'],
+        answer: 0,
+      },
+      {
+        question: 'Where do you get blocks to use in Scratch?',
+        options: ['A. Inside the sprite', 'B. On the printer', 'C. In the blocks palette'],
+        answer: 2,
+      },
+      {
+        question: 'Which flag starts a Scratch program?',
+        options: ['A. Red flag', 'B. Green flag', 'C. Yellow flag'],
+        answer: 1,
+      },
+      {
+        question: 'In Scratch, what is a sprite?',
+        options: ['A. A computer cable', 'B. A kind of candy', 'C. A character or object in the project'],
+        answer: 2,
+      },
+      {
+        question: 'Which block category moves a sprite?',
+        options: ['A. Looks blocks', 'B. Motion blocks', 'C. Sound blocks'],
+        answer: 1,
+      },
+    ],
+    vi: [
+      {
+        question: 'Dự án Scratch của bạn xuất hiện ở đâu?',
+        options: ['A. Trên sân khấu', 'B. Trong một thư mục', 'C. Trên bàn phím'],
+        answer: 0,
+      },
+      {
+        question: 'Bạn lấy các khối lệnh ở đâu trong Scratch?',
+        options: ['A. Bên trong nhân vật', 'B. Trên máy in', 'C. Trong bảng khối lệnh'],
+        answer: 2,
+      },
+      {
+        question: 'Cờ nào khởi động chương trình Scratch?',
+        options: ['A. Cờ đỏ', 'B. Cờ xanh lá', 'C. Cờ vàng'],
+        answer: 1,
+      },
+      {
+        question: 'Trong Scratch, nhân vật (sprite) là gì?',
+        options: ['A. Một sợi dây máy tính', 'B. Một loại bánh kẹo', 'C. Nhân vật hoặc vật thể trong dự án'],
+        answer: 2,
+      },
+      {
+        question: 'Nhóm khối lệnh nào làm nhân vật di chuyển?',
+        options: ['A. Khối hiển thị', 'B. Khối chuyển động', 'C. Khối âm thanh'],
+        answer: 1,
+      },
+    ],
+  },
+  7: {
+    en: [
+      {
+        question: 'What does a sequence of blocks do?',
+        options: ['A. Runs steps in order', 'B. Draws a circle', 'C. Saves a file'],
+        answer: 0,
+      },
+      {
+        question: 'What does a repeat block do?',
+        options: ['A. Deletes all blocks', 'B. Runs the blocks again and again', 'C. Saves the project'],
+        answer: 1,
+      },
+      {
+        question: 'What is an event in Scratch?',
+        options: ['A. A type of folder', 'B. Something that starts actions, like clicking the green flag', 'C. A printer setting'],
+        answer: 1,
+      },
+      {
+        question: 'What should you do when your project does not work as expected?',
+        options: ['A. Test it, watch, and fix the blocks', 'B. Delete everything', 'C. Never test it'],
+        answer: 0,
+      },
+      {
+        question: 'Why test a Scratch project?',
+        options: ['A. To make the computer noisy', 'B. To hide the sprite', 'C. To find and fix mistakes'],
+        answer: 2,
+      },
+    ],
+    vi: [
+      {
+        question: 'Một dãy khối lệnh có tác dụng gì?',
+        options: ['A. Chạy các bước theo thứ tự', 'B. Vẽ một hình tròn', 'C. Lưu một tệp'],
+        answer: 0,
+      },
+      {
+        question: 'Khối lặp lại (repeat) dùng để làm gì?',
+        options: ['A. Xóa hết các khối', 'B. Chạy các khối lặp đi lặp lại', 'C. Lưu dự án'],
+        answer: 1,
+      },
+      {
+        question: 'Sự kiện (event) trong Scratch là gì?',
+        options: ['A. Một loại thư mục', 'B. Điều gì đó khởi động các hành động, như bấm cờ xanh', 'C. Cài đặt máy in'],
+        answer: 1,
+      },
+      {
+        question: 'Bạn nên làm gì khi dự án không chạy đúng ý muốn?',
+        options: ['A. Chạy thử, quan sát và sửa các khối lệnh', 'B. Xóa hết mọi thứ', 'C. Không bao giờ chạy thử'],
+        answer: 0,
+      },
+      {
+        question: 'Vì sao cần chạy thử dự án Scratch?',
+        options: ['A. Để máy tính kêu to', 'B. Để giấu nhân vật', 'C. Để tìm và sửa lỗi'],
+        answer: 2,
+      },
+    ],
+  },
+};
+
+export function getInformaticsQuestionsForClass(classId) {
+  return INFORMATICS_QUESTIONS_BY_CLASS[Number(classId)] ?? INFORMATICS_QUESTIONS;
+}
