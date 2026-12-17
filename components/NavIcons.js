@@ -66,6 +66,16 @@ export function ProgrammingNavIcon() {
   );
 }
 
+export function AITopIcon() {
+  return (
+    <svg className="nav-icon" viewBox="0 0 96 72" width="24" height="18" aria-hidden="true" focusable="false">
+      <rect x="12" y="14" width="72" height="30" rx="6" fill="#147d80" stroke="#20374a" strokeWidth="4" />
+      <circle cx="26" cy="48" r="6" fill="#f3ae36" stroke="#20374a" strokeWidth="3" />
+      <path d="M20 48h12M36 48h12M52 48h12M26 58v8M48 56h12" stroke="#20374a" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon() {
   return (
     <svg className="nav-dropdown-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">

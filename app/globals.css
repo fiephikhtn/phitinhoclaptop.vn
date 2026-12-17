@@ -2014,6 +2014,13 @@ footer {
   font-weight: 800;
 }
 
+.footer-logo {
+  display: inline-block;
+  vertical-align: middle;
+  height: 26px;
+  width: auto;
+}
+
 .footer-heading {
   margin: 0 0 12px;
   color: #fff;
@@ -2023,13 +2030,15 @@ footer {
 
 .footer-details > p:not(.footer-title) {
   margin: 5px 0 16px;
-  color: #c4d2d7;
+  font-size: 0.82rem;
+  color: #89aacd;
 }
 
 .footer-details > p.footer-legal {
   margin-top: -10px;
   margin-bottom: 16px;
   line-height: 1.7;
+  font-size: 0.78rem;
 }
 
 .footer-contact address {
@@ -2060,13 +2069,19 @@ footer {
 .site-footer a {
   padding: 1px 5px;
   margin: -1px -5px;
-  color: var(--hl);
+  color: #1f3a4d;
+  font-size: 0.82rem;
   border-radius: 999px;
   text-underline-offset: 3px;
 }
 
 .site-footer a:hover {
   background: rgb(255 255 255 / 12%);
+}
+
+.footer-contact a {
+  color: #fdfbf6;
+  font-size: 0.9rem;
 }
 
 .footer-map {
@@ -2798,6 +2813,113 @@ footer {
 @keyframes doc-scale-in {
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Sitemap page styles */
+.sitemap-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 16px;
+}
+
+.sitemap-page h1 {
+  margin: 0 0 32px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--ink);
+  text-align: center;
+}
+
+.sitemap-section {
+  margin-bottom: 40px;
+}
+
+.sitemap-section h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  color: var(--accent-strong);
+  border-bottom: 2px solid var(--hl);
+}
+
+.sitemap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sitemap-list li a {
+  display: block;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.sitemap-list li a:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  border-left-color: var(--hl);
+  transform: translateX(4px);
+}
+
+.sitemap-list li a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* AI agent for beginners page styles */
+.ai-agent-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 16px;
+}
+
+.ai-agent-page h1 {
+  margin: 0 0 32px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--ink);
+  text-align: center;
+}
+
+.ai-agent-section {
+  margin-bottom: 32px;
+}
+
+.ai-agent-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  color: var(--accent-strong);
+  border-bottom: 2px solid var(--hl);
+  padding-bottom: 8px;
+}
+
+.ai-agent-section p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.ai-agent-list {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.ai-agent-list li {
+  margin: 6px 0;
+}
+
+.ai-agent-back {
+  margin-top: 32px;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

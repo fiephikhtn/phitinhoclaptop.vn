@@ -17,6 +17,9 @@ const SEGMENT_MAP = {
   english: { en: 'english', vi: 'tieng-anh' },
   exams: { en: 'exams', vi: 'thi-thu' },
   review: { en: 'review', vi: 'on-tap' },
+  aiBeginner: { en: 'ai-agent-for-beginer', vi: 'ai-agent-for-beginer' },
+  demoAgentCourse: { en: 'demo-agent-course', vi: 'demo-agent-course' },
+  aiBuildAutogen: { en: 'ai-build-autogen', vi: 'ai-build-autogen' },
 };
 
 const SUBJECT_SLUGS = ['mathematics', 'informatics', 'english'];

@@ -9,6 +9,14 @@
 
 Edit lessons in `data/classes.js`. Store static image assets in `public/images/` and reference them from the site as `/images/filename.svg`. After any change, run `npm run build` and upload `out/` again.
 
+## Upload only the files that changed
+    npm run build:changed   (builds, then copies new/changed files into out-changed/)
+Upload the CONTENTS of out-changed/ to public_html (FileZilla or cPanel), then run:
+    npm run deployed        (remembers what is now on the server)
+The first run copies everything (nothing is remembered yet). Files listed in deleted-files.txt
+no longer exist in the site; delete them on the server when you like.
+If you ever want to re-upload everything, delete .deploy-manifest.json and run build:changed again.
+
 ## Open Graph (social share images)
 
 Share previews (Facebook, Zalo, LinkedIn, X/Twitter, etc.) use the images in `public/images/og/`:

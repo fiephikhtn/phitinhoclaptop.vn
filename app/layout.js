@@ -17,7 +17,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 
 const SITE_URL = 'https://phitinhoclaptop.info.vn';
 const SITE_NAME = 'Đặng Phi - Tin học - Laptop';
-const SITE_DESCRIPTION = 'Đặng Phi chia sẻ kiến thức tin học cho học sinh tham khảo và dịch vụ sửa chửa mua bán laptop.';
+const SITE_DESCRIPTION = 'Dịch vụ sửa chửa mua bán laptop và chia sẻ kiến thức tin học.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
