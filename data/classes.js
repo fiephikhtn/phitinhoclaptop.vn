@@ -3,8 +3,8 @@ import { SUBJECTS } from './subjects';
 // EDIT YOUR LESSONS HERE. Each lesson is { title: { vi, en }, summary: { vi, en } }.
 export const CLASSES = {
   1: { topic: "Meet the computer", subjects: SUBJECTS, lessons: [
-    { title: { en: "Parts of a computer", vi: "Các bộ phận của máy tính" }, summary: { en: "Monitor, keyboard, mouse and what each one does.", vi: "Màn hình, bàn phím, chuột và chức năng của từng bộ phận." } },
-    { title: { en: "Using the mouse", vi: "Sử dụng chuột" }, summary: { en: "Point, click, double-click and drag.", vi: "Di chuột, nhấp, nhấp đúp và kéo thả." } },
+    { title: { en: "Parts of a computer", vi: "Các bộ phận của máy tính" }, summary: { en: "Monitor, keyboard, mouse and what each one does.", vi: "Màn hình, bàn phím, chuột và chức năng của từng bộ phận." }, file: "/files/class1-parts-of-computer.pdf" },
+    { title: { en: "Using the mouse", vi: "Sử dụng chuột" }, summary: { en: "Point, click, double-click and drag.", vi: "Di chuột, nhấp, nhấp đúp và kéo thả." }, file: "/files/class1-using-mouse.docx" },
     { title: { en: "Typing: the home row", vi: "Gõ phím: hàng phím cơ bản" }, summary: { en: "Where your fingers rest on the keyboard.", vi: "Vị trí các ngón tay đặt trên bàn phím." } } ] },
   2: { topic: "Keyboard, drawing and safety", subjects: SUBJECTS, lessons: [
     { title: { en: "Keyboard shortcuts", vi: "Phím tắt" }, summary: { en: "Copy, paste and undo without the mouse.", vi: "Sao chép, dán và hoàn tác mà không cần chuột." } },

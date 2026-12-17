@@ -6,6 +6,7 @@ import { CLASS_IDS } from '../data/classes';
 import Logo from './Logo';
 import NavLinks from './NavLinks';
 import LanguageSwitcher from './LanguageSwitcher';
+import AccountDropdown from './AccountDropdown';
 import { SearchIcon } from './NavIcons';
 import { useLanguage } from '../lang/LanguageProvider';
 import { classPath, isClassAreaPath, simplePath } from '../lang/paths';
@@ -40,7 +41,10 @@ export default function Header() {
             <SearchIcon />
           </button>
         </form>
-        <LanguageSwitcher />
+        <div className="header-actions">
+          <AccountDropdown />
+          <LanguageSwitcher />
+        </div>
         <NavLinks />
       </div>
     </header>

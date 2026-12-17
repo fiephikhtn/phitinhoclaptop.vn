@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CLASS_IDS } from '../data/classes';
 import { useLanguage } from '../lang/LanguageProvider';
-import { canonicalSegment, classPath, isClassAreaPath, salePath, simplePath, studentPath } from '../lang/paths';
+import { canonicalSegment, classPath, isClassAreaPath, salePath, simplePath, subjectPath } from '../lang/paths';
 import NavDropdown from './NavDropdown';
-import { ClassNavIcon, ContactNavIcon, DeviceNavIcon, HomeNavIcon, LaptopNavIcon, StudentNavIcon } from './NavIcons';
+import { ClassNavIcon, ContactNavIcon, DeviceNavIcon, HomeNavIcon, LaptopNavIcon, ProgrammingNavIcon } from './NavIcons';
 
 export default function NavLinks() {
   const path = usePathname();
@@ -39,15 +39,18 @@ export default function NavLinks() {
           </Link>
         ))}
       </NavDropdown>
-      <NavDropdown className="nav-hide-scrolled" icon={<StudentNavIcon />} label={t.nav.student} active={canonPath.startsWith('/student/')}>
-        <Link className="has-icon" href={studentPath(lang, 'login')} aria-current={canonPath.startsWith('/student/login') ? 'page' : undefined}>
-          <StudentNavIcon />
-          {t.nav.login}
-        </Link>
-        <Link className="has-icon" href={studentPath(lang, 'register')} aria-current={canonPath.startsWith('/student/register') ? 'page' : undefined}>
-          <StudentNavIcon />
-          {t.nav.register}
-        </Link>
+      <NavDropdown label={t.nav.programming} icon={<ProgrammingNavIcon />} active={canonPath.startsWith('/tin-hoc/') || canonPath.startsWith('/informatics/')}>
+        {CLASS_IDS.map((n) => (
+          <Link
+            className="has-icon"
+            key={n}
+            href={subjectPath(lang, n, 'informatics')}
+            aria-current={canonPath === subjectPath(lang, n, 'informatics') ? 'page' : undefined}
+          >
+            <ProgrammingNavIcon />
+            {t.nav.programming} {n}
+          </Link>
+        ))}
       </NavDropdown>
       <NavDropdown label={t.nav.sale} icon={<LaptopNavIcon />} active={canonPath.startsWith('/sale/')} alignEnd>
         <Link className="has-icon" href={salePath(lang, 'laptops')} aria-current={canonPath.startsWith('/sale/laptops') ? 'page' : undefined}>

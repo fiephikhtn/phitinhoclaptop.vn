@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --bg: #faf9f4;
+  --bg: #fdfbf6;
   --grid: #e4ebe7;
   --ink: #26384a;
   --muted: #66788a;
@@ -41,7 +41,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -63,8 +62,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 40;
-  color: #f7f5ed;
-  background: linear-gradient(180deg, #17676c 0%, #0c4347 100%);
+  color: #fff;
+  background: linear-gradient(180deg, #1f1f1f 0%, #6cd2dfe8 100%);
   border-bottom: 4px solid var(--hl);
   box-shadow: 0 6px 20px rgb(13 28 40 / 15%);
 }
@@ -88,6 +87,7 @@ header {
   font-weight: 800;
   line-height: 1.1;
   text-decoration: none;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 45%));
 }
 
 .brand img {
@@ -98,7 +98,7 @@ header {
 
 .brand small {
   display: block;
-  color: #c4d2d7;
+  color: #d7e3e9;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -154,10 +154,9 @@ header {
   flex: none;
   align-self: stretch;
   place-items: center;
-  min-width: 34px;
-  min-height: 28px;
-  margin: 2px 2px 2px 0;
-  padding: 0 8px;
+  height: 28px;
+  padding: 5px 11px;
+  margin: 3px;
   color: #17283b;
   background: var(--hl);
   border: 0;
@@ -181,27 +180,32 @@ header {
   height: 16px;
 }
 
-.lang-switcher {
+.header-actions {
   position: fixed;
   top: 12px;
   right: max(16px, calc((100vw - 1240px) / 2 + 16px));
   z-index: 60;
   display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 32px);
+}
+
+.lang-switcher {
+  position: static;
+  top: auto;
+  right: auto;
+  display: inline-flex;
   flex: none;
   gap: 2px;
-  padding: 3px;
-  background: rgb(23 40 59 / 88%);
-  border: 1px solid rgb(255 255 255 / 25%);
+  padding: 2px;
+  background: color-mix(in srgb, var(--ink) 12%, var(--card));
+  border: 0px solid color-mix(in srgb, var(--ink) 25%, transparent);
   border-radius: 999px;
-  box-shadow: 0 4px 14px rgb(9 32 40 / 25%);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgb(9 32 40 / 10%);
 }
 
 @media (min-width: 901px) {
-  .search {
-    margin-right: 112px;
-  }
-
   /* Desktop header: logo occupies a left column spanning both rows;
      search and the main menu stack in the right column. */
   .bar {
@@ -223,7 +227,8 @@ header {
 
   .site-header .search {
     grid-area: search;
-    justify-self: end;
+    justify-self: center;
+    margin-right: 0;
     width: 260px;
   }
 
@@ -237,13 +242,13 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 5px 11px;
-  color: #f7f5ed;
+  height: 18px;
+  padding: 5px 7px;
+  color: var(--ink);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   background: transparent;
   border: 0;
   border-radius: 999px;
@@ -251,12 +256,12 @@ header {
 }
 
 .lang-button:hover {
-  background: rgb(255 255 255 / 16%);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .lang-button[aria-pressed="true"] {
-  color: #17283b;
-  background: var(--hl);
+  color: #ffffff;
+  background: var(--accent);
 }
 
 .lang-flag {
@@ -367,6 +372,17 @@ header .lang-button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* Always show nav text labels (Class, Sales, etc.) — never clip them off */
+.nav-label,
+.site-header .nav-label {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip-path: none !important;
 }
 
 .main-nav > a.has-icon {
@@ -775,8 +791,11 @@ main {
 
 .home-page .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.6fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  align-content: start;
+  gap: 20px;
   min-height: 290px;
   padding: clamp(26px, 5vw, 52px);
   background: var(--card);
@@ -791,6 +810,20 @@ main {
 .home-hero-copy {
   position: relative;
   z-index: 1;
+  align-self: start;
+  justify-self: center;
+}
+
+.home-hero-laptops {
+  grid-row: 2;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 1000px;
+  margin: 5px;
+  padding: 8px 5px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .home-hero-art {
@@ -1023,25 +1056,43 @@ main {
 
 .sale-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  max-width: 640px;
+  width: 100%;
+  padding: 12px 8px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
 }
 
 .sale-controls > button {
-  padding: 8px 11px;
+  flex: 0 0 auto;
+  padding: 5px 11px;
   color: var(--ink);
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 750;
+  font-size: 0.88rem;
+  font-weight: 600;
   background: var(--card);
   border: 1px solid var(--grid);
-  border-radius: 9px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms ease;
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
 .sale-controls > button:hover {
   transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.sale-controls > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .sale-controls > button:hover,
@@ -1075,32 +1126,50 @@ main {
   border-radius: 999px;
 }
 
+.laptop-paging-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  text-align: center;
+}
+
 .laptop-pagination {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
+  max-width: 640px;
+  width: 100%;
+  padding: 12px 8px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
 }
 
 .laptop-page-info {
-  margin: 0;
+  margin: 0 0 6px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
+  text-align: center;
+  width: 100%;
 }
 
 .laptop-pagination .sale-dots button {
-  width: auto;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 10px;
+  padding: 5px 11px;
   color: var(--ink);
   font: inherit;
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 600;
   background: var(--card);
   border: 1px solid var(--grid);
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .laptop-pagination .sale-dots button:hover,
@@ -1174,6 +1243,115 @@ main {
 
 @media (max-width: 560px) {
   .laptop-products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Horizontally scrollable list of laptops for sale (in the hero). */
+.sale-laptop-strip {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 4px 4px 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.sale-laptop-strip::-webkit-scrollbar {
+  height: 8px;
+}
+
+.sale-laptop-strip::-webkit-scrollbar-thumb {
+  background: var(--grid);
+  border-radius: 999px;
+}
+
+.sale-laptop-card {
+  flex: 0 0 auto;
+  width: 230px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-left: 4px solid var(--hl);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.sale-laptop-image {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--grid);
+}
+
+.sale-laptop-image img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.sale-laptop-details {
+  min-width: 0;
+  padding: 14px;
+}
+
+.sale-laptop-details h2 {
+  font-size: 1.05rem;
+}
+
+.sale-laptop-details p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Paged laptop grid inside the hero (3 per page on PC, responsive below). */
+.home-hero-laptop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-hero-laptop-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-left: 4px solid var(--hl);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.home-hero-laptop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgb(23 40 59 / 14%);
+  border-color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .home-hero-laptop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-hero-laptop-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1970,6 +2148,17 @@ footer {
     backdrop-filter: none;
   }
 
+  /* Header actions join the header flow on small screens so they sit in
+     the bar (brand left, actions right) instead of floating over it. */
+  .header-actions {
+    position: static;
+    top: auto;
+    right: auto;
+    max-width: none;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
   .main-nav {
     flex-wrap: wrap;
     overflow: visible;
@@ -2042,6 +2231,11 @@ footer {
      rem-based size shrinks/grows proportionally on small screens. */
   html {
     font-size: clamp(14.5px, 4.2vw, 16px);
+  }
+
+  /* Scale the fixed-width logo so narrow phones don't crowd the header. */
+  .brand img {
+    width: min(140px, 42vw);
   }
 
   body {
@@ -2137,9 +2331,9 @@ footer {
     width: auto;
     min-width: 40px;
     min-height: 34px;
-    padding: 4px 8px;
+    padding: 4px 4px;
     border-radius: 999px;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
   }
 
   .main-nav > a,
@@ -2197,7 +2391,8 @@ footer {
   }
 
   .home-page .hero {
-    grid-template-columns: minmax(0, 1fr) 92px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     min-height: 0;
     padding: 24px 20px;
   }
@@ -2273,9 +2468,45 @@ footer {
     font-size: 1.15rem;
     line-height: 1.3;
   }
+
+  .sale-carousel {
+    gap: 12px;
+    padding: clamp(16px, 4vw, 24px);
+  }
+
+  .sale-viewport {
+    margin-top: 8px;
+    border-radius: 12px;
+  }
+
+  .sale-contact {
+    gap: 8px 12px;
+    margin-top: 8px;
+    justify-content: center;
+  }
+
+  .sale-contact a {
+    white-space: nowrap;
+  }
+
+  .sale-controls {
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .sale-controls > button {
+    min-width: 44px;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 420px) {
+  .brand img {
+    width: min(110px, 38vw);
+  }
+
   .main-nav .nav-icon {
     width: 22px;
   }
@@ -2294,6 +2525,23 @@ footer {
 
   .home-class-grid {
     grid-template-columns: 1fr;
+  }
+
+  .sale-contact {
+    gap: 6px 10px;
+    justify-content: center;
+  }
+
+  .sale-contact a {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .sale-controls > button {
+    min-width: 40px;
+    min-height: 34px;
+    font-size: 0.8rem;
   }
 }
 
@@ -2410,6 +2658,146 @@ footer {
     right: 8px;
     left: auto;
   }
+}
+
+.lesson-title-btn {
+  display: inline-block;
+  margin: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--hl);
+  padding: 0 0 2px 0;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.lesson-title-btn:hover,
+.lesson-title-btn:focus-visible {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.account-dropdown .nav-label {
+  display: none;
+}
+.account-dropdown summary.has-icon {
+  padding: 4px 8px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  background: rgb(23 40 59 / 88%);
+  color: #f7f5ed;
+}
+.account-dropdown summary.has-icon:hover,
+.account-dropdown summary.is-active {
+  background: var(--hl);
+  color: #17283b;
+}
+
+.doc-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  z-index: 60;
+  backdrop-filter: blur(4px);
+  animation: doc-fade-in 0.2s ease;
+}
+
+.doc-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 980px);
+  max-height: 85vh;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  animation: doc-scale-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.doc-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 160ms ease, color 160ms ease;
+}
+.doc-popup-close:hover {
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+  color: var(--accent-strong);
+}
+
+.doc-popup-title {
+  margin: 0;
+  padding: 20px 20px 0 20px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.doc-popup-viewer {
+  flex: 1;
+  overflow: auto;
+  padding: 0 20px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-hint {
+  padding: 0 20px 20px 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.doc-hint a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.doc-download {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.doc-download:hover {
+  background: var(--accent-strong);
+}
+
+@keyframes doc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes doc-scale-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

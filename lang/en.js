@@ -2,7 +2,7 @@ export const en = {
   code: 'en',
   header: {
     title: 'Dang Phi',
-    subtitle: 'Informatics - Laptop',
+    subtitle: 'Informatics - Laptops',
     chooseClass: 'Choose class',
     goToClass: 'Go to class',
     classPrefix: 'Class',
@@ -14,7 +14,6 @@ export const en = {
   home: {
     heroTitleLead: 'Learn technology,',
     heroTitleMark: 'one class at a time',
-    heroText: 'Pick your class to see this term’s lessons, or type in the search box to find a topic.',
     heroPrev: 'Previous slide',
     heroNext: 'Next slide',
     heroSlides: [
@@ -36,6 +35,7 @@ export const en = {
     student: 'Account',
     exams: 'Mock Exams',
     review: 'Review',
+    programming: 'Programming',
   },
   search: {
     placeholder: 'Search',
@@ -88,6 +88,7 @@ export const en = {
     register: 'Student Registration',
     laptops: 'Used Laptops for Sale',
     devices: 'Devices for Sale',
+    laptopsHint: 'Ask us for current models, specifications, condition, and price.',
   },
   subjects: {
     studyPractice: 'Study and Practice',

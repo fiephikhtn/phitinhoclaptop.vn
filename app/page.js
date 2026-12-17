@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { CLASSES, CLASS_IDS } from '../data/classes';
 import { useLanguage } from '../lang/LanguageProvider';
 import { classPath } from '../lang/paths';
-import HeroCarousel from '../components/HeroCarousel';
-import LaptopCarousel from '../components/LaptopCarousel';
+import LaptopSaleList from '../components/LaptopSaleList';
 import ContactForm from '../components/ContactForm';
 
 export default function Home() {
@@ -14,14 +13,12 @@ export default function Home() {
     <div className="home-page">
       <section className="hero home-hero">
         <div className="home-hero-copy">
-          <h1>{t.home.heroTitleLead}{' '}<span className="mark">{t.home.heroTitleMark}</span></h1>
-          <p>{t.home.heroText}</p>
+          <h1>{t.pageTitle.laptops}</h1>
         </div>
-        <div className="home-hero-art">
-          <HeroCarousel />
+        <div className="home-hero-laptops">
+          <LaptopSaleList />
         </div>
       </section>
-      <LaptopCarousel />
       <section className="home-classes" aria-labelledby="home-classes-heading">
         <div className="home-section-heading">
           <p id="home-classes-heading">{t.home_box_class.title}</p>

@@ -47,6 +47,25 @@ export function LaptopNavIcon() {
   );
 }
 
+export function UserNavIcon() {
+  return (
+    <svg className="nav-icon" viewBox="0 0 96 72" width="24" height="18" aria-hidden="true" focusable="false">
+      <circle cx="34" cy="30" r="15" fill="#147d80" stroke="#20374a" strokeWidth="4" />
+      <path d="M12 62c0-15 10-24 22-24s22 9 22 24z" fill="#f3ae36" stroke="#20374a" strokeWidth="4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ProgrammingNavIcon() {
+  return (
+    <svg className="nav-icon" viewBox="0 0 96 72" width="24" height="18" aria-hidden="true" focusable="false">
+      <rect x="14" y="22" width="68" height="28" rx="4" fill="#147d80" stroke="#20374a" strokeWidth="4" />
+      <path d="M24 34h12M40 34h12M56 34h12M24 42h12M40 42h12" stroke="#f3ae36" strokeWidth="3" strokeLinecap="round" />
+      <path d="M20 60h56v-4H20z" fill="#34A853" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon() {
   return (
     <svg className="nav-dropdown-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
