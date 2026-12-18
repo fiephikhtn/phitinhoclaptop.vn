@@ -5,6 +5,7 @@
   --ink: #26384a;
   --muted: #66788a;
   --card: #ffffff;
+  --card-lang: #5b6f87d9;
   --accent: #18878a;
   --accent-strong: #116d70;
   --hl: #f6b84a;
@@ -35,8 +36,10 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-be-vietnam, "Be Vietnam Pro"), system-ui, "Segoe UI", sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-inter, "Inter", system-ui, "Segoe UI", sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -51,6 +54,10 @@ h3 {
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 800;
+}
+
+h2 {
+  text-align: center;
 }
 
 a {
@@ -199,7 +206,7 @@ header {
   flex: none;
   gap: 2px;
   padding: 2px;
-  background: color-mix(in srgb, var(--ink) 12%, var(--card));
+  background: color-mix(in srgb, var(--ink) 12%, var(--card-lang));
   border: 0px solid color-mix(in srgb, var(--ink) 25%, transparent);
   border-radius: 999px;
   box-shadow: 0 4px 14px rgb(9 32 40 / 10%);
@@ -1202,6 +1209,14 @@ main {
   border-left: 4px solid var(--hl);
   border-radius: 12px;
   box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.laptop-product:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  border-left-color: var(--accent-strong);
+  box-shadow: 0 16px 34px rgb(38 56 74 / 18%);
 }
 
 .laptop-product-image {
@@ -1210,6 +1225,11 @@ main {
   padding: 16px 12px;
   background: var(--bg);
   border-bottom: 1px solid var(--grid);
+  transition: background-color 180ms ease;
+}
+
+.laptop-product:hover .laptop-product-image {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
 }
 
 .laptop-product-image img {
@@ -1217,6 +1237,11 @@ main {
   width: 100%;
   max-width: 150px;
   height: auto;
+  transition: transform 220ms ease;
+}
+
+.laptop-product:hover .laptop-product-image img {
+  transform: scale(1.06);
 }
 
 .laptop-product-details {
@@ -1229,6 +1254,100 @@ main {
 }
 
 .laptop-product-details p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.laptop-quickview-btn {
+  margin-top: 12px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.laptop-quickview-btn:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+.laptop-quickview-btn:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
+
+.laptop-quickview-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 20px 22px 20px;
+}
+
+.laptop-quickview-image {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 180px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+}
+
+.laptop-quickview-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.laptop-quickview-info {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.laptop-quickview-price {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+.laptop-quickview-desc {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.laptop-quickview .doc-popup-close {
+  top: 14px;
+  right: 16px;
+}
+
+.laptop-quickview-body .sale-laptop-image {
+  flex: 0 0 auto;
+  width: 200px;
+  border-radius: 12px;
+}
+
+.laptop-quickview-body .sale-laptop-details {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 0;
+}
+
+.laptop-quickview-body .sale-laptop-details h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.laptop-quickview-body .sale-laptop-details p {
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -2174,6 +2293,11 @@ footer {
     flex: 0 0 auto;
   }
 
+  /* Icon-only account dropdown stays compact next to the language switcher. */
+  .account-dropdown summary.has-icon {
+    padding: 3px 7px;
+  }
+
   .main-nav {
     flex-wrap: wrap;
     overflow: visible;
@@ -2702,15 +2826,22 @@ footer {
 }
 .account-dropdown summary.has-icon {
   padding: 4px 8px;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 999px;
-  background: rgb(23 40 59 / 88%);
   color: #f7f5ed;
+  box-shadow: 0 2px 8px rgb(9 32 40 / 25%);
+  backdrop-filter: blur(6px);
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 .account-dropdown summary.has-icon:hover,
 .account-dropdown summary.is-active {
-  background: var(--hl);
-  color: #17283b;
+  transform: translateY(-1px);
+}
+.account-dropdown summary.has-icon:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
+
+.account-dropdown .nav-dropdown-icon {
+  display: none;
 }
 
 .doc-popup-backdrop {

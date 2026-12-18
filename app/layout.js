@@ -1,5 +1,5 @@
 import './globals.css';
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -8,11 +8,10 @@ import DocumentTitle from '../components/DocumentTitle';
 import Calendar from '../components/Calendar';
 import { LanguageProvider } from '../lang/LanguageProvider';
 
-const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+const inter = Inter({
+  subsets: ['latin'],
   display: 'swap',
-  variable: '--font-be-vietnam',
+  variable: '--font-inter',
 });
 
 const SITE_URL = 'https://phitinhoclaptop.info.vn';
@@ -112,7 +111,7 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={beVietnamPro.variable}>
+    <html lang="vi" className={inter.variable}>
       <body>
         <script
           type="application/ld+json"

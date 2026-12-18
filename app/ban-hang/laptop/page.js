@@ -1,3 +1,4 @@
+import LaptopPageIntro from '../../../components/LaptopPageIntro';
 import LaptopPagination from '../../../components/LaptopPagination';
 
 export const metadata = {
@@ -8,8 +9,7 @@ export const metadata = {
 export default function LaptopsForSalePage() {
   return (
     <>
-      <h1>Used Laptops for Sale</h1>
-      <p>Ask us for current models, specifications, condition, and price. Showing 4 laptops in one row per page.</p>
+      <LaptopPageIntro />
       <LaptopPagination />
       <p className="sale-contact">
         <a href="tel:0779860942">Call 0779860942</a>

@@ -109,6 +109,8 @@ programming: 'Programming',
     laptops: 'Used Laptops for Sale',
     devices: 'Devices for Sale',
     laptopsHint: 'Ask us for current models, specifications, condition, and price.',
+    laptopsPagination: 'Page {page} of {pages} — showing {start}–{end} of {total} laptops',
+    laptopsQuickView: 'Quick view',
   },
   subjects: {
     studyPractice: 'Study and Practice',

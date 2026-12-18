@@ -108,6 +108,8 @@ export const vi = {
     laptops: 'Laptop',
     devices: 'Linh kiện máy tính',
     laptopsHint: 'Hãy liên hệ để biết thêm thông số, tình trạng và giá hiện tại.',
+    laptopsPagination: 'Trang {page} / {pages} — hiển thị {start}–{end} / {total} laptop',
+    laptopsQuickView: 'Xem nhanh',
   },
   subjects: {
     studyPractice: 'Học và luyện tập',

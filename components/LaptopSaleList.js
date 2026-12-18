@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../lang/LanguageProvider';
 import { LAPTOP_PRODUCTS } from '@/data/usedLaptops';
+import LaptopQuickView from './LaptopQuickView';
 
 const PAGE_SIZE_PC = 3;
 const PAGE_SIZE_TABLET = 2;
@@ -13,6 +14,7 @@ export default function LaptopSaleList() {
   const { t } = useLanguage();
   const [start, setStart] = useState(0);
   const [windowWidth, setWindowWidth] = useState(1024);
+  const [quickView, setQuickView] = useState(null);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -73,6 +75,9 @@ export default function LaptopSaleList() {
             <div className="sale-laptop-details">
               <h2>{laptop.brand} {laptop.model}</h2>
               <p>{t.pageTitle.laptopsHint}</p>
+              <button type="button" className="laptop-quickview-btn" onClick={() => setQuickView(laptop)}>
+                {t.pageTitle.laptopsQuickView}
+              </button>
             </div>
           </li>
         ))}
@@ -124,6 +129,7 @@ export default function LaptopSaleList() {
           </nav>
         </div>
       )}
+      <LaptopQuickView laptop={quickView} isOpen={Boolean(quickView)} onClose={() => setQuickView(null)} />
     </>
   );
 }
