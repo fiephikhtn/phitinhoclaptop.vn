@@ -1285,7 +1285,7 @@ main {
 }
 
 .laptop-quickview-btn {
-  margin-top: 12px;
+  margin: 12px auto 0 auto;
   padding: 7px 12px;
   font: inherit;
   font-size: 0.82rem;
@@ -1296,6 +1296,8 @@ main {
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 160ms ease, transform 160ms ease;
+  width: fit-content;
+  display: block;
 }
 .laptop-quickview-btn:hover {
   background: var(--accent-strong);
