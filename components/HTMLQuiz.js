@@ -32,7 +32,7 @@ const htmlQuestions = [
   },
 ];
 
-export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, pageSize = 0 }) {
+export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, pageSize = 0, showPageIndicator = true }) {
   const { t, lang } = useLanguage();
   const questions = Array.isArray(questionsProp) ? questionsProp : (questionsProp?.[lang] ?? questionsProp?.vi ?? questionsProp?.en ?? []);
   const [answers, setAnswers] = useState({});
@@ -134,9 +134,11 @@ export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, p
               >
                 {t.quiz.previous}
               </button>
-              <span className="quiz-page-indicator">
-                {formatText(t.quiz.pageOf, { page: currentPage + 1, total: pageCount })}
-              </span>
+              {showPageIndicator && (
+                <span className="quiz-page-indicator">
+                  {/*formatText(t.quiz.pageOf, { page: currentPage + 1, total: pageCount })*/}
+                </span>
+              )}
               {currentPage < pageCount - 1 ? (
                 <button
                   className="quiz-button"

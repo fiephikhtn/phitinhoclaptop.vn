@@ -34,7 +34,7 @@ export default async function InformaticsExamPage({ params }) {
   return (
     <>
       <LangValue as="h1" value={exam.title}><InfoTip textKey="subjects.practiceInfo" labelKey="subjects.practiceInfoLabel" /></LangValue>
-      <MultipleChoiceQuiz questions={exam.questions} pageSize={1} />
+      <MultipleChoiceQuiz questions={exam.questions} pageSize={1} showPageIndicator={false} />
       <LocalizedLink className="tag" to={{ section: 'exams', classId, subjectSlug: 'informatics' }}><LangText textKey="subjects.backToMockExams" /></LocalizedLink>
       {(prevExam || nextExam) && (
         <nav className="exam-paging" aria-label="Mock exams">

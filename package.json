@@ -2,6 +2,6 @@
   "name": "technology-class",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "build:changed": "next build && node scripts/export-changed.js", "deployed": "node scripts/export-changed.js --confirm" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "build:changed": "next build && node scripts/export-changed.js", "deployed": "node scripts/export-changed.js --confirm", "export:changed": "next build && node scripts/export-changed.js", "changed": "node scripts/export-changed.js" },
   "dependencies": { "next": "^15.0.0", "react": "^19.0.0", "react-dom": "^19.0.0" }
 }

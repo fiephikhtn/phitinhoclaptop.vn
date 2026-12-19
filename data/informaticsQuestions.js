@@ -323,6 +323,171 @@ export const INFORMATICS_QUESTIONS_BY_CLASS = {
         options: ['A. Lắc con chuột', 'B. Hỏi màn hình', 'C. Nhớ thư mục đã lưu tệp'],
         answer: 2,
       },
+      {
+        question: 'Tiếng trống trường báo hiệu cho em biết điều gì?',
+        options: ['A. Đến giờ vào lớp hoặc ra chơi.', 'B. Máy tính đang hỏng.', 'C. Trời sắp mưa.', 'D. Em đang buồn ngủ.'],
+        answer: 0,
+      },
+      {
+        question: 'Đâu là thiết bị dùng để đưa thông tin vào máy tính?',
+        options: ['A. Màn hình.', 'B. Loa.', 'C. Bàn phím.', 'D. Máy in.'],
+        answer: 2,
+      },
+      {
+        question: 'Khi cầm chuột bằng tay phải, ngón trỏ đặt vào đâu?',
+        options: ['A. Nút phải chuột.', 'B. Bánh lăn.', 'C. Nút trái chuột.', 'D. Thân máy.'],
+        answer: 2,
+      },
+      {
+        question: 'Để tắt máy tính an toàn, em chọn lệnh nào sau đây?',
+        options: ['A. Restart.', 'B. Shut down.', 'C. Sleep.', 'D. Log off.'],
+        answer: 1,
+      },
+      {
+        question: 'Khoảng cách tốt nhất từ mắt đến màn hình máy tính là bao nhiêu?',
+        options: ['A. 10 - 20 cm.', 'B. 20 - 30 cm.', 'C. 30 - 40 cm.', 'D. 50 - 80 cm.'],
+        answer: 3,
+      },
+      {
+        question: 'Thành phần nào của máy tính được ví như "bộ não" điều khiển mọi hoạt động?',
+        options: ['A. Chuột.', 'B. Màn hình.', 'C. Bàn phím.', 'D. Thân máy (CPU).'],
+        answer: 3,
+      },
+      {
+        question: 'Hành động "Nhấn nút trái chuột nhanh hai lần liên tiếp" gọi là gì?',
+        options: ['A. Nháy chuột.', 'B. Nháy đúp chuột.', 'C. Nháy chuột phải.', 'D. Kéo thả chuột.'],
+        answer: 1,
+      },
+      {
+        question: 'Bạn Minh thấy mây đen kéo tới và quyết định mang ô đi học. Thông tin Minh nhận được là gì?',
+        options: ['A. Mây đen kéo tới.', 'B. Mưa sắp đổ.', 'C. Cần mang ô đi học.', 'D. Trời mưa to.'],
+        answer: 0,
+      },
+      {
+        question: 'Thiết bị nào giúp em nhìn thấy kết quả xử lý của máy tính?',
+        options: ['A. Chuột.', 'B. Màn hình.', 'C. Bàn phím.', 'D. Thân máy (CPU).'],
+        answer: 1,
+      },
+      {
+        question: 'Thiết bị nào sau đây của máy tính có hình dạng giống như một chiếc hộp, chứa các linh kiện điện tử bên trong?',
+        options: ['A. Chuột.', 'B. Màn hình.', 'C. Thân máy.', 'D. Bàn phím.'],
+        answer: 2,
+      },
+      {
+        question: 'Khi em nghe thấy tiếng chuông báo thức reo vào buổi sáng, hành động "ngủ dậy" của em được gọi là gì?',
+        options: ['A. Thông tin.', 'B. Quyết định.', 'C. Vật mang tin.', 'D. Máy tính.'],
+        answer: 2,
+      },
+      {
+        question: 'Để thực hiện thao tác "Nháy chuột", em sử dụng ngón tay nào?',
+        options: ['A. Ngón trỏ.', 'B. Ngón giữa.', 'C. Ngón cái.', 'D. Ngón út.'],
+        answer: 0,
+      },
+      {
+        question: 'Tiếng còi xe cứu hỏa trên đường là loại thông tin dạng gì?',
+        options: ['A. Thông tin âm thanh.', 'B. Thông tin hình ảnh.', 'C. Thông tin văn bản.', 'D. Thông tin số.'],
+        answer: 0,
+      },
+      {
+        question: 'Để mở một thư mục có sẵn trong máy tính, em dùng thao tác chuột nào?',
+        options: ['A. Nháy chuột.', 'B. Nháy đúp chuột.', 'C. Kéo thả chuột.'],
+        answer: 1,
+      },
+      {
+        question: 'Internet mang lại lợi ích gì cho việc học tập của em?',
+        options: ['A. Giúp em chơi game nhiều hơn.', 'B. Giúp em tìm kiếm bài hát, video ca nhạc.', 'C. Giúp em truy cập thông tin, học trực tuyến.', 'D. Cả B và C.'],
+        answer: 3,
+      },
+      {
+        question: 'Sắp xếp sách trên giá sách theo thứ tự vần chữ cái tên sách giúp em điều gì?',
+        options: ['A. Tìm sách nhanh, dễ dàng hơn.', 'B. Trình bày đẹp hơn.', 'C. Tiết kiệm không gian.', 'D. Dễ bảo quản hơn.'],
+        answer: 0,
+      },
+      {
+        question: 'Tên, tuổi, ngày sinh, địa chỉ nhà là loại thông tin gì?',
+        options: ['A. Thông tin cá nhân.', 'B. Thông tin tài chính.', 'C. Thông tin giáo dục.', 'D. Thông tin sức khỏe.'],
+        answer: 0,
+      },
+      {
+        question: 'Thao tác nào dùng để di chuyển một tệp từ thư mục này sang thư mục khác?',
+        options: ['A. Nháy chuột phải và chọn "Di chuyển."', 'B. Kéo thả tệp.', 'C. Sao chép tệp.', 'D. Xóa tệp.'],
+        answer: 1,
+      },
+      {
+        question: 'Để mở một tệp tin đã lưu trong máy tính, em dùng thao tác nào?',
+        options: ['A. Nháy đúp chuột.', 'B. Nháy chuột phải.', 'C. Kéo thả chuột.', 'D. Không có đáp án đúng.'],
+        answer: 0,
+      },
+      {
+        question: 'Khi em thấy đèn báo hiệu trên máy tính sáng lên, điều đó có nghĩa là gì?',
+        options: ['A. Máy tính đang hoạt động bình thường.', 'B. Máy tính đang gặp sự cố.', 'C. Máy tính cần được cấp điện.', 'D. Máy tính đang chờ xử lý một tác vụ.'],
+        answer: 0,
+      },
+      {
+        question: 'Loại máy tính nào thường được đặt cố định trên bàn?',
+        options: ['A. Máy tính để bàn (PC: màn hình, thân máy, bàn phím).', 'B. Máy tính xách tay.', 'C. Máy tính bảng.',],
+        answer: 0,
+      },
+      {
+        question: 'Thông tin nào sau đây KHÔNG nên chia sẻ cho người lạ trên mạng Internet?',
+        options: ['A. Tên món ăn em yêu thích.', 'B. Màu sắc em yêu thích.', 'C. Địa chỉ nhà và số điện thoại của bố mẹ.', 'D. Tên một bộ phim hoạt hình em đã xem.'],
+        answer: 2,
+      },
+      {
+        question: 'Khi truy cập Internet, em có thể làm được việc nào dưới đây?',
+        options: ['A. Tìm kiếm thông tin.', 'B. Gửi email.', 'D. Xem các video bài giảng trực tuyến.', 'D. Cả A , B và C.', ],
+        answer: 3,
+      },
+      {
+        question: 'Việc sắp xếp các tệp tin vào từng thư mục riêng biệt (như: Thư mục Ảnh, Thư mục Bài tập) được gọi là gì?',
+        options: ['A. Sắp xếp tệp tin.', 'B. Tạo thư mục.', 'C. Di chuyển tệp tin.', 'D. Phân loại và sắp xếp thông tin.'],
+        answer: 3,
+      },
+      {
+        question: 'PowerPoint là phần mềm dùng để làm gì?',
+        options: ['A. Tạo slide trình chiếu.', 'B. Soạn thảo văn bản.', 'C. Tạo bảng tính.', 'D. Vẽ hình ảnh.'],
+        answer: 0,
+      },
+      {
+        question: 'Để bắt đầu tạo bài trình chiếu mới, em nhấn vào đâu?',
+        options: ['A. File → New.', 'B. File → Open.', 'C. File → Save.', 'D. File → Print.'],
+        answer: 0,
+      },
+      {
+        question: 'Một trang trình chiếu được gọi là gì?',
+        options: ['A. Slide', 'B. File', 'C. Sheet', 'D. Page'],
+        answer: 0,
+      },
+      {
+        question: 'Để lưu bài trình chiếu, em nhấn tổ hợp phím nào?',
+        options: ['A. Ctrl + S', 'B. Ctrl + O', 'C. Ctrl + N', 'D. Ctrl + P'],
+        answer: 0,
+      },
+      {
+        question: 'Để trình chiếu từ trang đầu tiên, em nhấn phím nào?',
+        options: ['A. F5', 'B. F1', 'C. F12', 'D. F2'],
+        answer: 0,
+      },
+      {
+        question: 'Muốn thoát khỏi chế độ trình chiếu, em nhấn phím nào?',
+        options: ['A. Esc', 'B. Enter', 'C. Spacebar', 'D. Shift'],
+        answer: 0,
+      },
+      {
+        question: 'Để chèn hình ảnh vào trang trình chiếu, em vào thẻ nào?',
+        options: ['A. Insert', 'B. Home', 'C. Design', 'D. Transitions'],
+        answer: 0,
+      },
+      {
+        question: 'Để chọn màu nền cho trang trình chiếu, em vào thẻ nào?',
+        options: ['A. Insert.', 'B. Animation.', 'C. Design.', 'D. Review.'],
+        answer: 2,
+      },
+      {
+        question: 'Để xóa một trang trình chiếu, em nhấn phím nào?',
+        options: ['A. Delete', 'B. Backspace', 'C. Enter', 'D. Spacebar'],
+        answer: 0,
+      }
     ],
   },
   4: {
