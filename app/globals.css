@@ -298,11 +298,14 @@ header .lang-button:focus-visible {
     0 10px 20px rgb(9 32 40 / 20%);
 }
 
+.main-nav:hover {
+  border-radius: 0;
+}
+
 .main-nav > a,
 .nav-dropdown summary {
   padding: 5px 11px;
   border: 1px solid transparent;
-  border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.25;
@@ -505,7 +508,6 @@ header .lang-button:focus-visible {
   padding: 4px 12px;
   color: var(--ink);
   border: 2px solid transparent;
-  border-radius: 8px;
   font-size: 0.92rem;
   line-height: 1.25;
   font-weight: 700;
@@ -1945,6 +1947,47 @@ main {
 }
 
 .auth-notice {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.auth-notice.success { color: var(--quiz-correct); font-weight: 700; }
+.auth-notice.error { color: var(--quiz-wrong); font-weight: 700; }
+.auth-notice a { color: var(--accent); text-decoration: underline; }
+
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.document-card {
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+.document-info h3 { margin: 0; font-size: 1.05rem; }
+.document-desc { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.document-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.document-actions { margin-top: auto; }
+.document-role { font-weight: 700; font-size: 0.75rem; border-radius: 6px; padding: 2px 8px; }
+.document-role.allowed { background: rgb(30 122 60 / 10%); color: var(--quiz-correct); border: 1px solid rgb(30 122 60 / 30%); }
+.document-role.denied { background: rgb(179 64 46 / 10%); color: var(--quiz-wrong); border: 1px solid rgb(179 64 46 / 30%); }
+
+
+.auth-notice {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -1961,9 +2004,8 @@ main {
   margin: 0;
   padding: 16px 18px;
   background: var(--card);
-  border: 1px solid var(--grid);
-  border-left: 4px solid var(--accent);
-  border-radius: 12px;
+border: 1px solid var(--grid);
+  border-top: 3px solid var(--hl);
   box-shadow: var(--shadow);
 }
 
@@ -2164,6 +2206,21 @@ footer {
   vertical-align: middle;
   height: 26px;
   width: auto;
+}
+
+.site-footer-end {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px 8px;
+  background: linear-gradient(90deg, #4285f4 0%, #ea4335 25%, #fbbc05 50%, #34a853 75%, #18878a 100%);
+}
+
+.footer-logo-end {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .footer-heading {

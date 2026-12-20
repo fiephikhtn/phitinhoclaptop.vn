@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MultipleChoiceQuiz } from '@/components/HTMLQuiz';
 import { CLASSES, CLASS_IDS } from '@/data/classes';
-import { MATHEMATICS_EXAMS, getMathematicsExamsForGrade } from '@/data/mathematicsExams';
+import { MATHEMATICS_EXAMS, getMathematicsExamForGrade, getMathematicsExamsForGrade } from '@/data/mathematicsExams';
 import LangText, { LangValue } from '@/components/LocalizedText';
 import LocalizedLink from '@/components/LocalizedLink';
 
@@ -22,9 +22,11 @@ export async function generateMetadata({ params }) {
 export default async function MathematicsExamPage({ params }) {
   const { classId, examId } = await params;
   const classData = CLASSES[Number(classId)];
-  const examsForGrade = getMathematicsExamsForGrade(Number(classId));
-  const exam = examsForGrade.find((item) => item.slug === examId);
+  // Pick a random question variant for this exam (stable per request).
+  const exam = getMathematicsExamForGrade(Number(classId), examId, true);
   if (!classData?.subjects?.some((subject) => subject.slug === 'mathematics') || !exam) notFound();
+
+  const examsForGrade = getMathematicsExamsForGrade(Number(classId));
 
   const examIndex = examsForGrade.findIndex((item) => item.slug === examId);
   const prevExam = examIndex > 0 ? examsForGrade[examIndex - 1] : null;

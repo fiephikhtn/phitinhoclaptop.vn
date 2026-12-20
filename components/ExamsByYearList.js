@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '../lang/LanguageProvider';
 import { formatText, LangValue } from './LocalizedText';
 import CollapsibleLesson from './CollapsibleLesson';
-import { getInformaticsExamsForYear } from '../data/informaticsExams';
+import { getInformaticsPapersForYear } from '../data/informaticsExams';
 import { examPath } from '../lang/paths';
 
 const MAX_YEARS = 5;
@@ -13,18 +13,21 @@ const MAX_YEARS = 5;
 function PagedExamLinks({ classId, year, pageSize = 2 }) {
   const { lang, t } = useLanguage();
   const [page, setPage] = useState(0);
-  const examsForYear = getInformaticsExamsForYear(year);
-  const pageCount = Math.max(1, Math.ceil(examsForYear.length / pageSize));
+  const papers = getInformaticsPapersForYear(year, classId);
+  const pageCount = Math.max(1, Math.ceil(papers.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
-  const visibleExams = examsForYear.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+  const visiblePapers = papers.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+
+  // Every link stays within the current class route: {classId}/tin-hoc/thi-thu/{paperSlug}/{year}/
+  const paperHref = (paperSlug) => `${examPath(lang, classId, 'informatics', paperSlug)}${year}/`;
 
   return (
     <>
       <ul className="lessons">
-        {visibleExams.map((exam) => (
-          <li className="lesson" key={exam.slug}>
-            <Link className="subject-link" href={examPath(lang, classId, 'informatics', exam.slug)}>
-              <LangValue value={exam.title} />
+        {visiblePapers.map((paper) => (
+          <li className="lesson" key={paper.slug}>
+            <Link className="subject-link" href={paperHref(paper.slug)}>
+              <LangValue value={paper.title} />
             </Link>
           </li>
         ))}

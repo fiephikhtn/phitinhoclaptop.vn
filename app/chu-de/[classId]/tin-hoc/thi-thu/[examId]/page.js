@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MultipleChoiceQuiz } from '@/components/HTMLQuiz';
 import { CLASSES, CLASS_IDS } from '@/data/classes';
-import { INFORMATICS_EXAMS, getInformaticsExamsForGrade } from '@/data/informaticsExams';
+import { INFORMATICS_EXAMS, getInformaticsExamForGrade, getInformaticsExamsForGrade } from '@/data/informaticsExams';
 import LangText, { LangValue } from '@/components/LocalizedText';
 import InfoTip from '@/components/InfoTip';
 import LocalizedLink from '@/components/LocalizedLink';
@@ -23,9 +23,11 @@ export async function generateMetadata({ params }) {
 export default async function InformaticsExamPage({ params }) {
   const { classId, examId } = await params;
   const classData = CLASSES[Number(classId)];
-  const examsForGrade = getInformaticsExamsForGrade(Number(classId));
-  const exam = examsForGrade.find((item) => item.slug === examId);
+  // Fallback route without a year: use the first variant so the page stays static.
+  const exam = getInformaticsExamForGrade(Number(classId), examId, { randomize: false });
   if (!classData?.subjects?.some((subject) => subject.slug === 'informatics') || !exam) notFound();
+
+  const examsForGrade = getInformaticsExamsForGrade(Number(classId));
 
   const examIndex = examsForGrade.findIndex((item) => item.slug === examId);
   const prevExam = examIndex > 0 ? examsForGrade[examIndex - 1] : null;

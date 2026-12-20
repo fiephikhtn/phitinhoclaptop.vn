@@ -1,0 +1,57 @@
+[
+  {
+    "id": "doc-1",
+    "title": { "en": "Grade 3 Math Exercises", "vi": "Bài tập Toán lớp 3" },
+    "description": { "en": "Addition, subtraction, multiplication and division practice for grade 3.", "vi": "Bài tập cộng, trừ, nhân, chia cho lớp 3." },
+    "file": "/files/Phieu_Bai_Tap_Toan_Lop_3_Dat_Tinh_Va_Giai_Toan.pdf",
+    "category": { "en": "Mathematics", "vi": "Toán học" },
+    "classId": 3,
+    "requiredRole": "student",
+    "size": "240 KB",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "doc-2",
+    "title": { "en": "Informatics Review Guide", "vi": "Hướng dẫn ôn tập Tin học" },
+    "description": { "en": "Files, folders, Scratch projects and device basics for grades 1–7.", "vi": "Tệp, thư mục, dự án Scratch và cơ bản thiết bị cho lớp 1–7." },
+    "file": "/files/guide-informatics-review.pdf",
+    "category": { "en": "Informatics", "vi": "Tin học" },
+    "classId": null,
+    "requiredRole": "student",
+    "size": "512 KB",
+    "updatedAt": "2026-11-20"
+  },
+  {
+    "id": "doc-3",
+    "title": { "en": "Grade 5 HTML Basics Worksheet", "vi": "Tập HTML cơ bản lớp 5" },
+    "description": { "en": "Headings, paragraphs, links and images worksheet.", "vi": "Tập bài tiêu đề, đoạn văn, liên kết và hình ảnh." },
+    "file": "/files/grade5-html-basics.pdf",
+    "category": { "en": "Informatics", "vi": "Tin học" },
+    "classId": 5,
+    "requiredRole": "student",
+    "size": "180 KB",
+    "updatedAt": "2026-10-05"
+  },
+  {
+    "id": "doc-4",
+    "title": { "en": "Teacher Answer Keys", "vi": "Đáp án giáo viên" },
+    "description": { "en": "Answer keys and grading rubrics for mock exams.", "vi": "Đáp án và thang chấm thi thử." },
+    "file": "/files/teacher-answer-keys.pdf",
+    "category": { "en": "Reference", "vi": "Tham khảo" },
+    "classId": null,
+    "requiredRole": "teacher",
+    "size": "320 KB",
+    "updatedAt": "2026-09-10"
+  },
+  {
+    "id": "doc-5",
+    "title": { "en": "School Administration Handbook", "vi": "Sách hướng dẫn quản trị" },
+    "description": { "en": "Policies, user management and system configuration.", "vi": "Quy chế, quản lý người dùng và cấu hình hệ thống." },
+    "file": "/files/admin-handbook.pdf",
+    "category": { "en": "Administration", "vi": "Quản trị" },
+    "classId": null,
+    "requiredRole": "admin",
+    "size": "840 KB",
+    "updatedAt": "2026-08-01"
+  }
+]

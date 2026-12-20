@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '../lang/LanguageProvider';
 import { BUSINESS_LICENSE_NO, CONTACT_EMAIL, TAX_ID } from '../data/contact';
 import { simplePath } from '../lang/paths';
+import FooterEndLogo from './FooterEndLogo';
 
 const SHOP_ADDRESS = '905, ấp Bình Thuận, xã Hưng Nhượng, Vĩnh Long, đường HL 11';
 const SHOP_COORDINATES = '10.1338777,106.4966577';
@@ -73,8 +74,8 @@ export default function Footer() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
-        
       </div>
+      <FooterEndLogo />
     </footer>
   );
 }

@@ -7,6 +7,7 @@ import BackToTop from '../components/BackToTop';
 import DocumentTitle from '../components/DocumentTitle';
 import Calendar from '../components/Calendar';
 import { LanguageProvider } from '../lang/LanguageProvider';
+import AuthProvider from '../components/AuthProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -119,7 +120,8 @@ export default function RootLayout({ children }) {
         />
       <LanguageProvider>
         <DocumentTitle />
-        <Header />
+        <AuthProvider>
+          <Header />
           <div className="page-with-sidebar">
             <main>
               <Breadcrumbs />
@@ -131,6 +133,7 @@ export default function RootLayout({ children }) {
           </div>
           <BackToTop />
           <Footer />
+        </AuthProvider>
         </LanguageProvider>
       </body>
     </html>

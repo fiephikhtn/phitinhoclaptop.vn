@@ -56,6 +56,15 @@ export function UserNavIcon() {
   );
 }
 
+export function DownloadNavIcon() {
+  return (
+    <svg className="nav-icon" viewBox="0 0 96 72" width="24" height="18" aria-hidden="true" focusable="false">
+      <rect x="20" y="12" width="56" height="38" rx="4" fill="#147d80" stroke="#20374a" strokeWidth="4" />
+      <path d="M34 30h28M48 18v28M40 34l8 8 8-8" fill="none" stroke="#f3ae36" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ProgrammingNavIcon() {
   return (
     <svg className="nav-icon" viewBox="0 0 96 72" width="24" height="18" aria-hidden="true" focusable="false">

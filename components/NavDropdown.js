@@ -164,27 +164,10 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
         className={`${icon ? 'has-icon ' : ''}${active ? 'is-active' : ''}`.trim() || undefined}
         onClick={(event) => {
           const details = event.currentTarget.closest('details');
-          // Click toggle: on hover-capable devices the mouse hover above
-          // controls visibility, so a mouse click keeps the hover-open
-          // menu open instead of toggling it shut under the cursor.
-          // Touch and keyboard clicks (detail 0) use the native toggle:
-          // first click shows, second click hides.
-          const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-          const pointerType = event.nativeEvent.pointerType;
-          if (hoverCapable && event.detail > 0 && pointerType !== 'touch' && pointerType !== 'pen') {
-            clearCloseTimer();
-            if (details) details.open = true;
-            setIsOpen(true);
-            return;
-          }
-          const opened = Boolean(details && details.open);
-          setIsOpen(opened);
-          if (opened) {
-            window.requestAnimationFrame(placeMenu);
-          } else {
-            setMenuStyle(null);
-            setMenuPlacement('down');
-          }
+          // The native <details>/<summary> already toggles on click, so do
+          // not toggle again here — that would open then close (double toggle).
+          // Just clear any pending hover-close so the click stays open.
+          if (details && !details.open) clearCloseTimer();
         }}
       >
         {icon}
