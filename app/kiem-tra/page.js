@@ -1,4 +1,5 @@
 import HTMLQuiz from '../../components/HTMLQuiz';
+import '@/app/styles/quiz.css';
 
 export const metadata = {
   title: 'HTML Quiz | Technology Class',

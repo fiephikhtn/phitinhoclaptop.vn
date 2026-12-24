@@ -1,5 +1,6 @@
 import ContactForm from '../../components/ContactForm';
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../../data/contact';
+import '@/app/styles/auth.css';
 
 export const metadata = {
   title: 'Liên hệ | Technology Class',

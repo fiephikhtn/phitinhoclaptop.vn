@@ -5,6 +5,7 @@ import { useLanguage } from '../lang/LanguageProvider';
 import { BUSINESS_LICENSE_NO, CONTACT_EMAIL, TAX_ID } from '../data/contact';
 import { simplePath } from '../lang/paths';
 import FooterEndLogo from './FooterEndLogo';
+import '@/app/styles/footer.css';
 
 const SHOP_ADDRESS = '905, ấp Bình Thuận, xã Hưng Nhượng, Vĩnh Long, đường HL 11';
 const SHOP_COORDINATES = '10.1338777,106.4966577';
@@ -19,7 +20,7 @@ export default function Footer() {
         <div className="footer-details">
           <p className="footer-title">
             © {new Date().getFullYear()}{' '}
-            <img className="footer-logo" src="/images/logo_footer.svg" alt="Đặng Phi" width={285} height={104} />
+            <img className="footer-logo" src="/images/logo_footer.svg" alt="Đặng Phi" width={285} height={104} loading="lazy" />
           </p>
           <p>{t.footer.tagline}</p>
           <p className="footer-legal">

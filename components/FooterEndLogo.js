@@ -7,6 +7,7 @@ export default function FooterEndLogo() {
         alt="ĐặngPhi IT"
         width={467}
         height={125}
+        loading="lazy"
       />
     </div>
   );

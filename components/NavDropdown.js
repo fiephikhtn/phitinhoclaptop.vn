@@ -14,7 +14,7 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
   const menuRef = useRef(null);
   const closeTimerRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [menuStyle, setMenuStyle] = useState(null);
+  const [menuStyle, setMenuStyle] = useState({ position: 'fixed', left: -9999, top: -9999, right: 'auto', maxWidth: 0, maxHeight: 0 });
   const [menuPlacement, setMenuPlacement] = useState('down');
 
   const clearCloseTimer = useCallback(() => {
@@ -28,8 +28,8 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
     clearCloseTimer();
     if (ref.current) ref.current.open = false;
     setIsOpen(false);
-    setMenuStyle(null);
-    setMenuPlacement('down');
+    // Keep last menuStyle/menuPlacement so the menu doesn't flash to corner
+    // on the next open before placeMenu() recalculates.
   }, [clearCloseTimer]);
 
   useEffect(() => clearCloseTimer, [clearCloseTimer]);
@@ -72,7 +72,17 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
     const desiredWidth = menu.offsetWidth;
+
+    // Measure natural height by temporarily forcing visibility.
+    menu.style.visibility = 'visible';
+    menu.style.opacity = '1';
+    menu.style.maxHeight = 'none';
+    menu.style.pointerEvents = 'none';
     const desiredHeight = menu.scrollHeight;
+    menu.style.visibility = '';
+    menu.style.opacity = '';
+    menu.style.maxHeight = '';
+    menu.style.pointerEvents = '';
 
     const maxWidth = Math.max(viewportWidth - EDGE * 2, 96);
     const width = Math.min(desiredWidth, maxWidth);
@@ -101,28 +111,27 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
     if (isOpen) placeMenu();
   }, [isOpen, placeMenu]);
 
+  // Reposition on window resize only (fixed-position menus don't move on scroll).
   useEffect(() => {
     if (!isOpen) return undefined;
     let frame = null;
-    const reposition = (event) => {
-      if (event.type === 'scroll' && event.target === menuRef.current) return;
+    const reposition = () => {
       if (frame !== null) return;
       frame = window.requestAnimationFrame(() => {
         frame = null;
         placeMenu();
       });
     };
-    window.addEventListener('scroll', reposition, { capture: true, passive: true });
     window.addEventListener('resize', reposition);
     return () => {
-      window.removeEventListener('scroll', reposition, { capture: true });
       window.removeEventListener('resize', reposition);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, [isOpen, placeMenu]);
 
-  // Mouse hover toggles the menu: entering shows it, leaving hides it
-  // (brief delay so crossing the gap to the menu does not flicker shut).
+  // Mouse hover toggles the menu: entering shows it, leaving hides it.
+  // Longer grace delay so fast mouse movement across the summary→menu gap
+  // doesn't cause the menu to flicker shut at screen edges.
   const openDropdown = (event) => {
     clearCloseTimer();
     event.currentTarget.open = true;
@@ -130,9 +139,10 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
   };
 
   const scheduleClose = (event) => {
-    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+    // Don't close if the mouse is still inside the details element (summary ↔ menu).
+    if (event.relatedTarget instanceof Node && ref.current.contains(event.relatedTarget)) return;
     clearCloseTimer();
-    closeTimerRef.current = window.setTimeout(closeDropdown, 180);
+    closeTimerRef.current = window.setTimeout(closeDropdown, 500);
   };
 
   return (
@@ -145,8 +155,8 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
           window.dispatchEvent(new CustomEvent('nav-dropdown-opened', { detail: event.currentTarget }));
         } else {
           setIsOpen(false);
-          setMenuStyle(null);
-          setMenuPlacement('down');
+          // Keep last menuStyle/menuPlacement so the menu doesn't flash
+          // to the top-left corner on the next open before placeMenu runs.
         }
       }}
       onPointerEnter={(event) => {
@@ -178,6 +188,7 @@ export default function NavDropdown({ label, icon = null, active = false, alignE
         ref={menuRef}
         className={`nav-dropdown-menu${menuClassName ? ' ' + menuClassName : ''}${menuPlacement === 'up' ? ' nav-dropdown-menu--up' : ''}`}
         style={menuStyle || undefined}
+        aria-hidden={!isOpen}
       >
         {children}
       </div>

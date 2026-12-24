@@ -4,6 +4,7 @@ import { STUDENT_IDS_BY_CLASS } from '../../../data/students';
 import LessonList from '../../../components/LessonList';
 import LangText, { LangValue } from '../../../components/LocalizedText';
 import LocalizedLink from '../../../components/LocalizedLink';
+import '@/app/styles/home.css';
 
 export function generateStaticParams() {
   return CLASS_IDS.map((n) => ({ id: String(n) }));

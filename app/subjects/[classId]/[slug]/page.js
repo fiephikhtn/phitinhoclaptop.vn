@@ -14,6 +14,8 @@ import CollapsibleLesson from '../../../../components/CollapsibleLesson';
 import InfoTip from '../../../../components/InfoTip';
 import LocalizedLink from '../../../../components/LocalizedLink';
 import { canonicalSubjectSlug } from '../../../../lang/paths';
+import '@/app/styles/home.css';
+import '@/app/styles/quiz.css';
 
 export function generateStaticParams() {
   return CLASS_IDS.flatMap((id) =>

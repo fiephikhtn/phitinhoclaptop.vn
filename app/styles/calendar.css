@@ -1,0 +1,566 @@
+/* ==========================================================================
+   Calendar / timetable styles
+   ========================================================================== */
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.calendar-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.calendar-nav button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: filter 160ms ease, background 160ms ease;
+}
+
+.calendar-nav button:hover {
+  filter: brightness(1.08);
+}
+
+.calendar-week,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-week {
+  margin-bottom: 4px;
+}
+
+.calendar-week span {
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+.calendar-empty-cell {
+  display: grid;
+  place-items: center;
+}
+
+.calendar-day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.calendar-day:hover {
+  background: var(--bg);
+}
+
+.calendar-day.is-weekend {
+  color: var(--muted);
+}
+
+.calendar-day.is-sunday {
+  color: #b3402e;
+}
+
+.calendar-day.is-today {
+  background: var(--accent);
+  color: #fff;
+}
+
+.calendar-day.is-selected {
+  border-color: var(--hl);
+  background: color-mix(in srgb, var(--hl) 15%, var(--card));
+}
+
+.calendar-day.is-today.is-selected {
+  background: var(--accent-strong);
+  border-color: var(--hl);
+}
+
+.calendar-day.has-note {
+  position: relative;
+}
+
+.calendar-day.has-note::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.calendar-note-dot {
+  display: none;
+}
+
+.calendar-note {
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.calendar-note label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.calendar-note input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  background: var(--bg);
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+}
+
+.calendar-note-current {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.calendar-notes-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--grid);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: inset 0 2px 6px rgb(38 56 74 / 5%);
+}
+
+.calendar-notes-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.calendar-notes-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.calendar-notes-list::-webkit-scrollbar-thumb {
+  background: var(--grid);
+  border-radius: 4px;
+}
+
+.calendar-notes-list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.calendar-notes-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--grid);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  transition: background 160ms ease;
+}
+
+.calendar-notes-item:last-child {
+  border-bottom: none;
+}
+
+.calendar-notes-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.calendar-notes-date {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.calendar-notes-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+
+.calendar-selected {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.calendar-today {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 14px;
+  color: #17283b;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--quiz-correct, #2e7d32);
+  border: 1px solid rgb(23 40 59 / 15%);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.calendar-today:hover {
+  filter: brightness(1.08);
+}
+
+.calendar-timetable {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 14px;
+  color: #17283b;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--quiz-correct, #2e7d32);
+  border: 1px solid rgb(23 40 59 / 15%);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.calendar-timetable:hover {
+  filter: brightness(1.08);
+}
+
+/* Timetable popup */
+.timetable-popup {
+  position: relative;
+  z-index: 2101;
+  width: min(520px, 92vw);
+}
+
+.timetable-popup .class-dropdown {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.timetable-popup .class-dropdown:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 1px;
+}
+
+.timetable-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.timetable-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.timetable-select {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.timetable-select:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 1px;
+}
+
+.timetable-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.timetable-tab {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--grid);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.timetable-tab.is-active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.timetable-tab.is-sunday {
+  color: #b3402e;
+  border-color: rgb(179 64 46 / 40%);
+}
+
+.timetable-tab.is-sunday:hover {
+  background: rgb(179 64 46 / 12%);
+  border-color: #b3402e;
+}
+
+.timetable-tab.is-sunday.is-active {
+  color: #fff;
+  background: #b3402e;
+  border-color: #b3402e;
+}
+
+.timetable-tab:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
+
+.timetable-group {
+  margin-top: 12px;
+}
+
+.timetable-group-label {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.timetable-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.timetable-table th,
+.timetable-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--grid);
+}
+
+.timetable-table thead th {
+  background: var(--bg);
+  font-weight: 800;
+}
+
+.timetable-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.timetable-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.timetable-time.is-late {
+  color: var(--quiz-wrong, #c62828);
+  font-weight: 800;
+}
+
+.timetable-table tbody tr:last-child .timetable-time {
+  color: var(--quiz-wrong, #c62828);
+  font-weight: 800;
+}
+
+/* Responsive: timetable popup */
+@media (max-width: 640px) {
+  .timetable-popup {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100vh - 110px);
+    padding: 16px 14px;
+    border-radius: 16px 16px 0 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 2102;
+  }
+
+  .timetable-popup .class-dropdown {
+    margin: 0 0 4px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .timetable-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .timetable-control {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .timetable-select {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .timetable-tabs {
+    gap: 6px;
+    margin: 8px 0 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .timetable-tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 10px;
+  }
+
+  .timetable-group {
+    margin-top: 10px;
+  }
+
+  .timetable-group-label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .timetable-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--grid);
+    overflow: hidden;
+  }
+
+  .timetable-table thead {
+    display: table-header-group;
+  }
+
+  .timetable-table tbody {
+    display: table-row-group;
+  }
+
+  .timetable-table tr {
+    display: table-row;
+  }
+
+  .timetable-table th,
+  .timetable-table td {
+    display: table-cell;
+    white-space: nowrap;
+    padding: 10px 12px;
+  }
+
+  .timetable-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+  }
+
+  .timetable-popup > .auth-button {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 12px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 10px;
+  }
+
+  .notification-popup-backdrop {
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-height: 520px) {
+  .timetable-popup {
+    max-height: calc(100vh - 110px);
+    padding: 14px 16px;
+  }
+
+  .timetable-table {
+    font-size: 0.8rem;
+  }
+}

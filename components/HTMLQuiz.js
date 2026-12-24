@@ -108,7 +108,7 @@ export function MultipleChoiceQuiz({ questions: questionsProp = htmlQuestions, p
                   onChange={() => setAnswers((current) => ({ ...current, [questionIndex]: optionIndex }))}
                 />
                 {isImageQuiz ? (
-                  <img src={optionValue} alt={optionAlt} className="quiz-option-image" />
+                  <img src={optionValue} alt={optionAlt} className="quiz-option-image" loading="lazy" />
                 ) : (
                   <span>{option}</span>
                 )}

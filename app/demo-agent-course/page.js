@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/lang/LanguageProvider';
 import { simplePath } from '@/lang/paths';
+import '@/app/styles/ai-agent.css';
 
 export default function DemoAgentCourse() {
   const { t } = useLanguage();

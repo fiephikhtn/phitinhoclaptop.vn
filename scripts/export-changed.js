@@ -7,9 +7,9 @@
  *   node scripts/export-changed.js --all        copy everything (first deploy / full re-upload)
  *   node scripts/export-changed.js --no-save    do not update the record (e.g. upload failed, try again)
  */
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'out');

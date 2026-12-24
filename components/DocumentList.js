@@ -16,6 +16,13 @@ export default function DocumentList() {
 
   const textOf = (value) => (typeof value === 'string' ? value : value[lang] || value.en || '');
 
+  const formatUpdated = (value) => {
+    if (!value) return '';
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+  };
+
   const roleLabel = (role) => {
     const entry = ROLE_LABEL[role];
     return entry ? (entry[lang] || entry.en) : role;
@@ -62,6 +69,9 @@ export default function DocumentList() {
                       <span className="document-category">{textOf(doc.category)}</span>
                       {doc.classId && <span className="document-class">Lớp {doc.classId} / Class {doc.classId}</span>}
                       <span className="document-size">{doc.size}</span>
+                      <span className="document-updated">
+                        {formatUpdated(doc.updatedAt)}
+                      </span>
                       <span className={`document-role ${allowed ? 'allowed' : 'denied'}`}>
                         Cần: {roleLabel(doc.requiredRole)} / Required: {roleLabel(doc.requiredRole)}
                       </span>

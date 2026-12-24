@@ -6,6 +6,7 @@ import { useLanguage } from '../lang/LanguageProvider';
 import { classPath } from '../lang/paths';
 import LaptopSaleList from '../components/LaptopSaleList';
 import ContactForm from '../components/ContactForm';
+import '@/app/styles/home.css';
 
 export default function Home() {
   const { lang, t } = useLanguage();

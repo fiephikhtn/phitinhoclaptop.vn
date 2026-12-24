@@ -15,13 +15,26 @@ export default function AccountDropdown() {
   const active = path.startsWith('/hoc-sinh/') || path.startsWith('/student/');
 
   if (user) {
+    const initial = (user.name || '?').trim().charAt(0).toUpperCase();
     return (
-      <NavDropdown icon={<UserNavIcon />} label={`${t.nav.student} (${user.role})`} active={active} className="nav-hide-scrolled account-dropdown">
+      <NavDropdown icon={<span className="account-avatar" aria-hidden="true">{initial}</span>} label={`${t.nav.student} (${user.name})`} active={active} className="nav-hide-scrolled account-dropdown">
+        <div className="account-dropdown-info">
+          <span className="account-avatar account-avatar--lg" aria-hidden="true">{initial}</span>
+          <div className="account-dropdown-text">
+            <span className="account-dropdown-name">{user.name}</span>
+            <span className="account-dropdown-email">{user.email}</span>
+            <span className="account-dropdown-role">{user.role}</span>
+          </div>
+        </div>
+        <Link className="has-icon" href={studentPath(lang, 'profile')} aria-current={path.startsWith('/hoc-sinh/thong-tin') || path.startsWith('/student/profile') ? 'page' : undefined}>
+          <StudentNavIcon />
+          {t.nav.profile}
+        </Link>
         <Link className="has-icon" href={studentPath(lang, 'downloads')} aria-current={path.startsWith('/hoc-sinh/tai-lieu') || path.startsWith('/student/downloads') ? 'page' : undefined}>
           <DownloadNavIcon />
           {t.nav.downloads}
         </Link>
-        <button className="has-icon" onClick={logout} aria-label="Đăng xuất">
+        <button className="has-icon account-logout" onClick={logout} aria-label="Đăng xuất">
           <StudentNavIcon />
           {t.nav.logout}
         </button>

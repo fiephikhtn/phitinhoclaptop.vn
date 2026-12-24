@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Sale / laptops page styles
+   ========================================================================== */
+
+.sale-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: clamp(16px, 4vw, 24px);
+}
+
+.sale-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.sale-content h2 {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+}
+
+.sale-slide {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.sale-viewport {
+  margin-top: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sale-track {
+  display: flex;
+  gap: 10px;
+}
+
+.sale-carousel .sale-slide {
+  flex: 0 0 auto;
+}
+
+.sale-laptop-art {
+  flex: 0 0 auto;
+  width: 110px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.sale-laptop-art img {
+  width: 100%;
+  height: auto;
+  max-width: 90px;
+}
+
+.sale-brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.sale-description {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sale-contact {
+  display: flex;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sale-contact a {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sale-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.sale-controls > button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--hl);
+  border: 1px solid rgb(23 40 59 / 15%);
+  border-radius: 9px;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: filter 160ms ease, background 160ms ease;
+}
+
+.sale-controls > button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.sale-controls > button:hover {
+  filter: brightness(0.96);
+}
+
+.sale-controls > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sale-controls > button:hover,
+.sale-dots button[aria-current="true"] {
+  filter: brightness(0.96);
+}
+
+.sale-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.sale-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--grid);
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.sale-dots button[aria-current="true"] {
+  background: var(--accent);
+}
+
+.sale-carousel .sale-dots button.is-active {
+  transform: scale(1.4);
+}
+
+/* Laptop pagination */
+.laptop-paging-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.laptop-pagination {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+.laptop-page-info {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 6px;
+}
+
+.laptop-pagination .sale-dots button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.laptop-pagination .sale-dots button:hover,
+.laptop-pagination .sale-dots button[aria-current="page"] {
+  background: var(--hl);
+  color: #17283b;
+}
+
+.laptop-pagination .sale-controls > button:disabled {
+  opacity: 0.5;
+}
+
+/* Laptop product grid */
+.laptop-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.laptop-product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-left: 4px solid var(--hl);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.laptop-product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgb(23 40 59 / 14%);
+  border-color: var(--accent);
+}
+
+.laptop-product-image {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--grid);
+}
+
+.laptop-product:hover .laptop-product-image {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.laptop-product-image img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.laptop-product:hover .laptop-product-image img {
+  filter: brightness(1.05);
+}
+
+.laptop-product-details {
+  min-width: 0;
+  padding: 14px;
+}
+
+.laptop-product-details h2 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.laptop-product-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Laptop quick view popup */
+.laptop-quickview-btn {
+  justify-self: start;
+  padding: 10px 16px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  background: var(--hl);
+  border: 1px solid var(--grid);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.laptop-quickview-btn:hover {
+  filter: brightness(0.96);
+}
+
+.laptop-quickview-btn:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
+
+.laptop-quickview-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.laptop-quickview-image {
+  display: grid;
+  place-items: center;
+}
+
+.laptop-quickview-image img {
+  width: 100%;
+  height: auto;
+  max-width: 220px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.laptop-quickview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.laptop-quickview-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.laptop-quickview-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.laptop-quickview .doc-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+.laptop-quickview-body .sale-laptop-image {
+  padding: 16px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--grid);
+}
+
+.laptop-quickview-body .sale-laptop-details {
+  padding: 14px;
+}
+
+.laptop-quickview-body .sale-laptop-details h4 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.laptop-quickview-body .sale-laptop-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Sale laptop strip */
+.sale-laptop-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+}
+
+.sale-laptop-strip::-webkit-scrollbar {
+  height: 8px;
+}
+
+.sale-laptop-strip::-webkit-scrollbar-thumb {
+  background: var(--grid);
+  border-radius: 4px;
+}
+
+.sale-laptop-card {
+  flex: 0 0 auto;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.sale-laptop-image {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--grid);
+}
+
+.sale-laptop-image img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.sale-laptop-details {
+  min-width: 0;
+  padding: 14px;
+}
+
+.sale-laptop-details h2 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.sale-laptop-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}

@@ -9,6 +9,7 @@ const SEGMENT_MAP = {
   student: { en: 'student', vi: 'hoc-sinh' },
   login: { en: 'login', vi: 'dang-nhap' },
   register: { en: 'register', vi: 'dang-ky' },
+  profile: { en: 'profile', vi: 'thong-tin' },
   sale: { en: 'sale', vi: 'ban-hang' },
   laptops: { en: 'laptops', vi: 'laptop' },
   devices: { en: 'devices', vi: 'thiet-bi' },

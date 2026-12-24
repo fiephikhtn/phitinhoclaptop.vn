@@ -1,3 +1,13 @@
+import { hom } from './hom';
+import { cla } from './cla';
+import { sub } from './sub';
+import { qui } from './qui';
+import { ctc } from './ctc';
+import { dow } from './dow';
+import { lap } from './lap';
+import { dev } from './dev';
+import { sim } from './sim';
+
 export const vi = {
   code: 'vi',
   header: {
@@ -6,21 +16,6 @@ export const vi = {
     chooseClass: 'Chọn lớp',
     goToClass: 'Đến lớp',
     classPrefix: 'Lớp',
-  },
-  home_box_class: {
-    title: 'Chọn tài liệu lớp tham khảo',
-    class: 'Lớp',
-  },
-  home: {
-    heroTitleLead: 'Học tin học,',
-    heroTitleMark: 'từng lớp một',
-    heroPrev: 'Ảnh trước',
-    heroNext: 'Ảnh tiếp',
-    heroSlides: [
-      { title: 'Bài học theo lớp', text: 'Chọn lớp 1–7 để xem chủ đề, bài tập và đề thi thử.' },
-      { title: 'Laptop & thiết bị', text: 'Xem laptop bán và dịch vụ sửa chữa ngay tại đây.' },
-      { title: 'Luyện tập mỗi ngày', text: 'Làm quiz từng câu, kiểm tra đáp án và xem điểm số.' },
-    ],
   },
   nav: {
     home: '',
@@ -35,6 +30,7 @@ export const vi = {
     student: 'Tài Khoản',
     downloads: 'Tải về',
     logout: 'Đăng xuất',
+    profile: 'Hồ sơ của tôi',
     exams: 'Thi thử',
     review: 'Ôn tập',
     programming: 'AI',
@@ -49,11 +45,24 @@ export const vi = {
   backToTop: 'Về đầu trang',
   calendar: {
     label: 'Lịch',
+    description: 'Chọn một ngày để thêm ghi chú, hoặc mở thời khoá biểu.',
     loading: 'Đang tải lịch…',
     weekdays: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
     prevMonth: 'Tháng trước',
     nextMonth: 'Tháng sau',
     today: 'Hôm nay',
+    noteLabel: 'Ghi chú cho ngày này',
+    notePlaceholder: 'Viết ghi chú cho ngày đã chọn…',
+    noteSave: 'Lưu',
+    noteEmpty: 'Chưa có ghi chú cho ngày này.',
+    notesListLabel: 'Tất cả ghi chú',
+    loginToNote: 'Vui lòng đăng nhập để thêm và xem ghi chú của bạn.',
+    timetableTitle: 'Thời khoá biểu',
+    timetableTime: 'Thời gian',
+    timetableSubject: 'Môn học',
+    timetableClass: 'Lớp',
+    timetableAllClasses: 'Tất cả lớp',
+    viewTimetable: 'Xem thời khóa biểu',
     locale: 'vi-VN',
   },
   footer: {
@@ -64,33 +73,12 @@ export const vi = {
     contactHeading: 'Liên hệ',
     openMaps: 'Mở trong Google Maps',
     mapTitle: 'Bản đồ đến cửa hàng sửa Laptop',
-    sitemap: {
-      title: 'Sơ đồ trang',
-      learn: 'Học tập',
-      class: 'Lớp',
-      programming: 'Lập trình',
-      practice: 'Thực hành',
-      shop: 'Cửa hàng',
-      laptops: 'Laptop',
-      devices: 'Thiết bị',
-      support: 'Hỗ trợ',
-      contact: 'Liên hệ',
-      search: 'Tìm kiếm',
-      login: 'Đăng nhập',
-      register: 'Đăng ký',
-      viewAll: 'Xem sơ đồ trang',
-    },
+    ...sim.vi.footer,
   },
   language: {
     label: 'Ngôn ngữ',
     vi: 'Tiếng Việt',
     en: 'English',
-  },
-  classPage: {
-    title: 'Lớp {id}',
-    listTitle: '',
-    studentList: 'Danh sách thành viên',
-    noStudents: '',
   },
   pageTitle: {
     site: 'Đặng Phi Tin học Laptop',
@@ -107,81 +95,25 @@ export const vi = {
     search: 'Tìm kiếm',
     login: 'Đăng nhập',
     register: 'Đăng ký',
-    downloads: 'Tải về tài liệu',
-    laptops: 'Laptop',
-    devices: 'Linh kiện máy tính',
-    laptopsHint: 'Hãy liên hệ để biết thêm thông số, tình trạng và giá hiện tại.',
-    laptopsPagination: 'Trang {page} / {pages} — hiển thị {start}–{end} / {total} laptop',
-    laptopsQuickView: 'Xem nhanh',
+    ...lap.vi.pageTitle,
+    ...dow.vi.pageTitle,
+    ...dev.vi.pageTitle,
   },
-  subjects: {
-    studyPractice: 'Học và luyện tập',
-    reviewTopicsLink: 'Chủ đề ôn tập & dàn ý học tập',
-    informaticsQuiz: 'Trắc nghiệm Tin học',
-    informaticsQuizHint: 'Chọn một đáp án rồi nhấn Tiếp để làm khi làm hoàn thành nhấn kiểm tra để xem kết quả tham khảo.',
-    practiceInfoLabel: 'Cách luyện tập',
-    practiceInfo: 'Cách luyện tập:\n1. Mở một chủ đề hoặc năm thi để xem các bài.\n2. Chọn một đáp án cho mỗi câu hỏi.\n3. Dùng Trang trước/Tiếp để chuyển câu hỏi.\n4. Bấm Kiểm tra đáp án ở trang cuối để xem điểm.',
-    mathematicsQuizTitle: 'Câu hỏi luyện tập Toán',
-    mathematicsQuizHint: 'Chọn một đáp án cho mỗi câu hỏi rồi bấm “Kiểm tra đáp án” để xem đáp án đúng.',
-    mathematicsWordProblemsTitle: 'Giải các bài toán có lời văn sau (dùng 2 bước tính)',
-    mathematicsWordProblemsHint: 'Đọc kỹ đề bài, tính theo 2 bước rồi viết đáp án vào ô bên dưới mỗi bài toán.',
-    englishQuizTitle: 'Câu hỏi luyện tập Tiếng Anh',
-    englishQuizHint: 'Chọn một đáp án cho mỗi câu hỏi rồi bấm “Kiểm tra đáp án” để xem đáp án đúng.',
-    backToClass: 'Quay lại Lớp {classId}',
-    examsTitle: 'Thi thử Tin học tham khảo',
-    mathematicsExamsTitle: 'Thi thử Toán tham khảo',
-    backToMathematics: 'Quay lại',
-    examsOfEveryYear: 'Danh sách bài thi tham khảo theo năm',
-    gradeLevel: 'Lớp {id}',
-    viewMore: 'Xem thêm',
-    showLess: 'Thu gọn',
-    backToInformatics: 'Quay lại',
-    backToMockExams: 'Quay lại',
-    prevExam: 'Bài thi trước',
-    nextExam: 'Bài thi tiếp theo',
-    reviewTopics: [
-      {
-        title: 'Tệp và thư mục',
-        summary: 'Luyện tạo thư mục, lưu tệp với tên rõ ràng và tìm lại bài đã làm.',
-      },
-      {
-        title: 'Tài liệu và thiết bị',
-        summary: 'Ôn cách gõ, định dạng, lưu và in một tài liệu ngắn bằng các thiết bị máy tính.',
-      },
-      {
-        title: 'Dự án Scratch',
-        summary: 'Nhớ lại cách nhân vật và khối lệnh kết hợp với nhau tạo thành một dự án.',
-      },
-    ],
+  validation: {
+    required: 'Trường này là bắt buộc.',
+    invalidEmail: 'Vui lòng nhập địa chỉ email hợp lệ.',
+    tooShort: (min) => `Phải có ít nhất ${min} ký tự.`,
   },
-  quiz: {
-    correct: ' — Đúng',
-    notQuite: ' — Chưa đúng',
-    correctAnswer: ' — Đáp án đúng',
-    answeredOf: 'Đã trả lời {answered} trong số {total} câu hỏi.',
-    checkAnswers: 'Kiểm tra đáp án',
-    scoreTitle: 'Bạn được {score} trên {total} điểm!',
-    excellent: 'Làm tốt lắm!',
-    retryHint: 'Xem lại đáp án đúng và thử lại.',
-    tryAgain: 'Thử lại',
-    pageOf: 'Trang {page} / {total}',
-    previous: 'Trang trước',
-    next: 'Tiếp',
-    yourAnswer: 'Đáp án của bạn',
-    answerPlaceholder: 'Ví dụ: 50 kg',
-    notQuiteCorrectAnswer: ' — Chưa đúng. Đáp án đúng: {answer}',
+  auth: {
+    emailNotRegistered: 'Tài khoản chưa được đăng ký. Vui lòng đăng ký trước khi đăng nhập.',
+    invalidPassword: 'Email hoặc mật khẩu không đúng.',
   },
-  contactForm: {
-    title: 'Gửi câu hỏi',
-    name: 'Họ tên',
-    namePlaceholder: 'Tên của bạn',
-    email: 'Email của bạn',
-    emailPlaceholder: 'you@example.com',
-    message: 'Nội dung',
-    messagePlaceholder: 'Viết nội dung bạn muốn gửi…',
-    send: 'Gửi email',
-    sentNotice: 'Đang mở ứng dụng email của bạn để gửi tới {email}. Nếu không mở, hãy bấm vào địa chỉ email trên trang này.',
-  },
+  home: hom.vi.home,
+  home_box_class: hom.vi.home_box_class,
+  classPage: cla.vi.classPage,
+  subjects: sub.vi.subjects,
+  quiz: qui.vi.quiz,
+  contactForm: ctc.vi.contactForm,
 };
 
 export default vi;

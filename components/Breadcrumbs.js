@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../lang/LanguageProvider';
+import { HomeNavIcon } from './NavIcons';
 import {
   canonicalSegment,
   canonicalSubjectSlug,
@@ -127,7 +128,10 @@ export default function Breadcrumbs() {
     <nav className="breadcrumbs" aria-label={t.breadcrumb}>
       <ol>
         <li>
-          <Link href="/">{t.nav.home}</Link>
+          <Link href="/" aria-label={t.nav.home}>
+            <HomeNavIcon />
+            {t.nav.home}
+          </Link>
         </li>
         {trail.map(({ segment, index }, position) => {
           const isLast = position === trail.length - 1;

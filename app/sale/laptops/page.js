@@ -1,4 +1,5 @@
 import LaptopPagination from '../../../components/LaptopPagination';
+import '@/app/styles/sale.css';
 
 export const metadata = {
   title: 'Used Laptops for Sale | Technology Class',

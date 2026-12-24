@@ -16,9 +16,11 @@ export default function InfoTip({ textKey, labelKey }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <button
+      <span
         type="button"
         className="info-tip-button"
+        role="button"
+        tabIndex={0}
         aria-label={label}
         aria-expanded={open}
         onPointerDown={(event) => event.stopPropagation()}
@@ -26,11 +28,18 @@ export default function InfoTip({ textKey, labelKey }) {
           event.stopPropagation();
           if (window.matchMedia('(hover: none)').matches) setOpen(true);
         }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.stopPropagation();
+            if (window.matchMedia('(hover: none)').matches) setOpen(true);
+          }
+        }}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
       >
         i
-      </button>
+      </span>
       {open && (
         <span className="info-tip-popup" role="tooltip">
           {text}

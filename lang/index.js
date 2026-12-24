@@ -1,3 +1,12 @@
-export { vi } from './vi';
-export { en } from './en';
+export { vi } from './vi_';
+export { en } from './en_';
+export { hom } from './hom';
+export { cla } from './cla';
+export { sub } from './sub';
+export { qui } from './qui';
+export { con } from './con';
+export { dow } from './dow';
+export { lap } from './lap';
+export { dev } from './dev';
+export { sim } from './sim';
 export { LanguageProvider, useLanguage } from './LanguageProvider';

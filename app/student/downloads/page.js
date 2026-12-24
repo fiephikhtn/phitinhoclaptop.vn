@@ -1,4 +1,5 @@
 import AuthenticatedDownloads from '@/components/AuthenticatedDownloads';
+import '@/app/styles/auth.css';
 
 export const metadata = {
   title: 'Downloads | Technology Class',

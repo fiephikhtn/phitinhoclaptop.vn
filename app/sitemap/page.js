@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CLASS_IDS } from '@/data/classes';
 import { useLanguage } from '@/lang/LanguageProvider';
 import { classPath, simplePath, subjectPath, salePath, studentPath } from '@/lang/paths';
+import '@/app/styles/sitemap.css';
 
 export default function SitemapPage() {
   const { t } = useLanguage();

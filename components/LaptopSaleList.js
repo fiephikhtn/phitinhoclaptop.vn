@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useLanguage } from '../lang/LanguageProvider';
 import { LAPTOP_PRODUCTS } from '@/data/usedLaptops';
 import LaptopQuickView from './LaptopQuickView';
+import { PrevIcon, NextIcon } from './NavIcons';
 
 const PAGE_SIZE_PC = 3;
 const PAGE_SIZE_TABLET = 2;
@@ -95,7 +96,7 @@ export default function LaptopSaleList() {
                 disabled={start === 0}
                 aria-label="Previous product"
               >
-                Quay lại
+                <PrevIcon />
               </button>
               <div className="sale-dots" role="group" aria-label="Choose a page">
                 {Array.from({ length: dotCount }, (_, index) => {
@@ -123,7 +124,7 @@ export default function LaptopSaleList() {
                 disabled={start === maxStart}
                 aria-label="Next product"
               >
-                Xem tiếp
+                <NextIcon />
               </button>
             </div>
           </nav>

@@ -5,6 +5,7 @@ import { vi } from './vi';
 import { en } from './en';
 
 const DICTS = { vi, en };
+
 const STORAGE_KEY = 'site-lang';
 
 const LanguageContext = createContext({ lang: 'vi', setLang: () => {}, t: vi });
@@ -30,7 +31,7 @@ export function LanguageProvider({ children }) {
     return { lang, setLang, t: DICTS[lang] };
   }, [lang]);
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {

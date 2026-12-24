@@ -7,13 +7,19 @@ node_modules/
 .next/
 build/
 dist/
-
+out/
+tmp/
+out-changed/
+project-fixes/
 # Testing
 coverage/
 
 # Environment files
 .env
 .env*.local
+.deploy-manifest.json
+deleted-files.txt
+
 
 # Logs
 npm-debug.log*

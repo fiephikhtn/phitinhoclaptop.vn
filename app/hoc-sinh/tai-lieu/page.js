@@ -1,4 +1,5 @@
 import AuthenticatedDownloads from '@/components/AuthenticatedDownloads';
+import '@/app/styles/auth.css';
 
 export const metadata = {
   title: 'Tải về tài liệu | Đặng Phi Tin học Laptop',

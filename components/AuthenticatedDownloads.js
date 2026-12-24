@@ -1,18 +1,23 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from './AuthProvider';
+import { saveRedirect } from './redirectStore';
 import DocumentList from './DocumentList';
 
 export default function AuthenticatedDownloads({ loginHref }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, loading } = useAuth();
 
   useEffect(() => {
     if (loading) return;
-    if (!user) router.push(loginHref);
-  }, [router, loginHref, user, loading]);
+    if (!user) {
+      saveRedirect(pathname);
+      router.push(loginHref);
+    }
+  }, [router, loginHref, user, loading, pathname]);
 
   if (loading || !user) return null;
 

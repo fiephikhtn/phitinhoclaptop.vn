@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { LAPTOP_PRODUCTS } from '@/data/usedLaptops';
 import { useLanguage } from '../lang/LanguageProvider';
 import LaptopQuickView from './LaptopQuickView';
+import { PrevIcon, NextIcon } from './NavIcons';
 
 const PAGE_SIZE = 4;
 
@@ -42,7 +43,7 @@ export default function LaptopPagination() {
         </p>
         <div className="sale-controls">
           <button type="button" onClick={() => setPage((current) => Math.max(0, current - 1))} disabled={page === 0} aria-label="Previous page">
-            Quay lại
+            <PrevIcon />
           </button>
           <div className="sale-dots" role="group" aria-label="Choose a page">
             {Array.from({ length: pageCount }, (_, index) => (
@@ -57,7 +58,7 @@ export default function LaptopPagination() {
             ))}
           </div>
           <button type="button" onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))} disabled={page === pageCount - 1} aria-label="Next page">
-            Xem tiếp
+            <NextIcon />
           </button>
         </div>
       </nav>

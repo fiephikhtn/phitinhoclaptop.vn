@@ -1,0 +1,18 @@
+[
+  {
+    "id": "u-teacher-demo",
+    "name": "Le Van A",
+    "email": "teacher@example.com",
+    "password": "teacher123",
+    "role": "teacher",
+    "createdAt": "2026-12-21T00:00:00.000Z"
+  },
+  {
+    "id": "u-admin-demo",
+    "name": "Nguyen Thi B",
+    "email": "dtphi777@gmail.com",
+    "password": "admin@123",
+    "role": "admin",
+    "createdAt": "2026-12-21T00:00:00.000Z"
+  }
+]

@@ -1,3 +1,5 @@
+import '@/app/styles/sale.css';
+
 export const metadata = {
   title: 'Devices for Sale | Technology Class',
   description: 'Contact us to ask about available devices for sale.',

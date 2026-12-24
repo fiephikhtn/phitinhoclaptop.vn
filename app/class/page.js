@@ -1,6 +1,7 @@
 import { CLASSES, CLASS_IDS } from '../../data/classes';
 import LangText from '../../components/LocalizedText';
 import LocalizedLink from '../../components/LocalizedLink';
+import '@/app/styles/home.css';
 
 export const metadata = {
   title: 'Classes | Technology Class',

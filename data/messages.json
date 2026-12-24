@@ -1,0 +1,42 @@
+{
+  "en": {
+    "validation": {
+      "required": "This field is required.",
+      "invalidEmail": "Please enter a valid email address.",
+      "tooShort": "Must be at least {min} characters."
+    },
+    "auth": {
+      "emailNotRegistered": "This account is not registered. Please register before logging in.",
+      "invalidPassword": "Invalid email or password.",
+      "emailRequired": "Email is required.",
+      "passwordRequired": "Password is required.",
+      "loginSuccess": "Logged in successfully. Welcome back!",
+      "registerSuccess": "Your account has been created successfully.",
+      "logout": "You have been logged out."
+    },
+    "form": {
+      "submitError": "Please check the fields marked below and try again.",
+      "success": "Operation completed successfully."
+    }
+  },
+  "vi": {
+    "validation": {
+      "required": "Trường này là bắt buộc.",
+      "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+      "tooShort": "Phải có ít nhất {min} ký tự."
+    },
+    "auth": {
+      "emailNotRegistered": "Tài khoản chưa được đăng ký. Vui lòng đăng ký trước khi đăng nhập.",
+      "invalidPassword": "Email hoặc mật khẩu không đúng.",
+      "emailRequired": "Email là bắt buộc.",
+      "passwordRequired": "Mật khẩu là bắt buộc.",
+      "loginSuccess": "Đăng nhập thành công. Chào mừng bạn quay lại!",
+      "registerSuccess": "Tài khoản của bạn đã được tạo thành công.",
+      "logout": "Bạn đã đăng xuất."
+    },
+    "form": {
+      "submitError": "Vui lòng kiểm tra lại các trường được đánh dấu bên dưới và thử lại.",
+      "success": "Hoạt động đã hoàn tất thành công."
+    }
+  }
+}
