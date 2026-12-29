@@ -1,0 +1,20 @@
+[
+  {
+    "id": "Dell",
+    "name": "Dell",
+    "slug": "dell",
+    "description": "Business and everyday laptops from Dell (Latitude, Inspiron, XPS, Vostro)."
+  },
+  {
+    "id": "HP",
+    "name": "HP",
+    "slug": "hp",
+    "description": "Business and everyday laptops from HP (EliteBook, Pavilion, ProBook, Envy)."
+  },
+  {
+    "id": "ASUS",
+    "name": "ASUS",
+    "slug": "asus",
+    "description": "Everyday and gaming laptops from ASUS (VivoBook, ZenBook, ROG, TUF)."
+  }
+]

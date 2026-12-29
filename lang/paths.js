@@ -13,6 +13,7 @@ const SEGMENT_MAP = {
   sale: { en: 'sale', vi: 'ban-hang' },
   laptops: { en: 'laptops', vi: 'laptop' },
   devices: { en: 'devices', vi: 'thiet-bi' },
+  categories: { en: 'categories', vi: 'danh-muc' },
   mathematics: { en: 'mathematics', vi: 'toan' },
   informatics: { en: 'informatics', vi: 'tin-hoc' },
   english: { en: 'english', vi: 'tieng-anh' },

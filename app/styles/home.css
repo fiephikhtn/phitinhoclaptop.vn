@@ -223,6 +223,7 @@
 }
 
 .home-hero-laptops .sale-laptop-details {
+  display: grid;
   min-width: 0;
   padding: 14px;
 }
@@ -240,7 +241,7 @@
 }
 
 .home-hero-laptops .laptop-quickview-btn {
-  justify-self: start;
+  justify-self: center;
   margin-top: 10px;
   padding: 10px 16px;
   color: var(--ink);
@@ -783,8 +784,8 @@
   gap: 14px;
 }
 
-.home-contact .contact-form input,
-.home-contact .contact-form textarea {
+.home-contact + .contact-form input,
+.home-contact + .contact-form textarea {
   width: 100%;
   padding: 11px 14px;
   color: var(--ink);
@@ -797,19 +798,19 @@
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.home-contact .contact-form input:focus,
-.home-contact .contact-form textarea:focus {
+.home-contact + .contact-form input:focus,
+.home-contact + .contact-form textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-.home-contact .contact-form textarea {
+.home-contact + .contact-form textarea {
   min-height: 150px;
   resize: vertical;
   line-height: 1.6;
 }
 
-.home-contact .contact-form .auth-button {
+.home-contact + .contact-form .auth-button {
   justify-self: center;
   width: auto;
   padding: 11px 20px;
@@ -824,29 +825,29 @@
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.home-contact .contact-form .auth-button:hover {
+.home-contact + .contact-form .auth-button:hover {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
   transform: translateY(-1px);
 }
 
-.home-contact .contact-form .auth-button:active {
+.home-contact + .contact-form .auth-button:active {
   transform: translateY(0);
 }
 
-.home-contact .contact-form .auth-button:focus-visible {
+.home-contact + .contact-form .auth-button:focus-visible {
   outline: 2px solid var(--hl);
   outline-offset: 2px;
 }
 
-.home-contact .contact-form .auth-button:disabled,
-.home-contact .contact-form .auth-button[disabled] {
+.home-contact + .contact-form .auth-button:disabled,
+.home-contact + .contact-form .auth-button[disabled] {
   opacity: 0.65;
   cursor: not-allowed;
   transform: none;
 }
 
-.home-contact .contact-form .auth-notice {
+.home-contact + .contact-form .auth-notice {
   margin: 12px 0 0;
   padding: 10px 14px;
   font-size: 0.95rem;
@@ -856,18 +857,18 @@
   color: var(--ink);
 }
 
-.home-contact .contact-form .auth-notice::before {
+.home-contact + .contact-form .auth-notice::before {
   content: '✉ ';
   margin-right: 6px;
 }
 
-.home-contact .contact-form .auth-notice.success {
+.home-contact + .contact-form .auth-notice.success {
   background: color-mix(in srgb, var(--quiz-correct) 12%, var(--card));
   color: var(--quiz-correct);
   font-weight: 700;
 }
 
-.home-contact .contact-form .auth-notice a {
+.home-contact + .contact-form .auth-notice a {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -888,31 +889,6 @@
   font-size: clamp(1.6rem, 4vw, 2rem);
   font-weight: 800;
   color: var(--ink);
-}
-
-.home-contact .contact-form {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-  gap: 12px;
-}
-
-.home-contact .contact-form label {
-  font-size: 0.95rem;
-}
-
-.home-contact .contact-form input,
-.home-contact .contact-form textarea {
-  font-size: 0.95rem;
-}
-
-.home-contact .contact-form .auth-button {
-  justify-self: center;
-  width: auto;
 }
 
 @media (max-width: 560px) {

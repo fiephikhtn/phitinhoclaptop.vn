@@ -3,9 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../lang/LanguageProvider';
 import { useAuth } from './AuthProvider';
-import { CLASS_IDS } from '../data/classes';
-import timetable from '../data/timetable.json';
+import { buildTimetable, validateTimetable } from '../lib/timetableModel';
+import timetableFallback from '../data/timetable.json';
 import '@/app/styles/calendar.css';
+
+const TIMETABLE_API = '/api/timetable.json';
 
 const NOTES_PREFIX = 'calendar-notes-';
 
@@ -37,6 +39,7 @@ export default function Calendar() {
   const [notes, setNotes] = useState({});
   const [noteText, setNoteText] = useState('');
   const [showTimetable, setShowTimetable] = useState(false);
+  const [timetable, setTimetable] = useState(null);
   const [selectedDay, setSelectedDay] = useState('Mon');
   const [selectedClass, setSelectedClass] = useState('1');
   const notesKey = user ? `${NOTES_PREFIX}${user.id || user.email}` : null;
@@ -111,6 +114,7 @@ export default function Calendar() {
   const selectedLabel = selected
     ? new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(selected)
     : '';
+  const activeTimetable = timetable || timetableFallback;
 
   function move(delta) {
     setView((current) => {
@@ -128,10 +132,26 @@ export default function Calendar() {
     if (!today) return;
     setView({ year: today.getFullYear(), month: today.getMonth() });
     setSelected(today);
-    const dayKeys = Object.keys(timetable.days.en);
+    const dayKeys = Object.keys(timetable?.days?.en || timetableFallback.days.en);
     const todayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][today.getDay()];
     let selectedDayValue = dayKeys.includes(todayName) ? todayName : dayKeys[0];
     setSelectedDay(selectedDayValue);
+
+    // Fetch the timetable from the JSON API and validate it through the model.
+    fetch(TIMETABLE_API)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        const errors = validateTimetable(payload);
+        if (errors.length) throw new Error(errors.join('; '));
+        setTimetable(buildTimetable(payload));
+      })
+      .catch(() => {
+        setTimetable(buildTimetable(timetableFallback));
+      });
+
     setShowTimetable(true);
   }
 
@@ -221,7 +241,7 @@ export default function Calendar() {
       {showTimetable && (
         <div className="notification-popup-backdrop" role="presentation" onClick={() => setShowTimetable(false)}>
           <div className="notification-popup timetable-popup" role="dialog" aria-modal="true" aria-label={t.calendar.timetableTitle} onClick={(event) => event.stopPropagation()}>
-            <h3 className="notification-popup-title">{timetable.title[lang] || timetable.title.en}</h3>
+            <h3 className="notification-popup-title">{activeTimetable.title[lang] || activeTimetable.title.en}</h3>
             <select
               className="class-dropdown"
               aria-label={t.header.goToClass}
@@ -233,7 +253,7 @@ export default function Calendar() {
               ))}
             </select>
             <div className="timetable-tabs" role="tablist" aria-label={t.calendar.timetableTitle}>
-              {Object.keys(timetable.days.en).map((day) => (
+              {Object.keys(activeTimetable.days.en).map((day) => (
                 <button
                   key={day}
                   type="button"
@@ -242,12 +262,13 @@ export default function Calendar() {
                   className={`timetable-tab ${selectedDay === day ? 'is-active' : ''} ${day === 'Sun' ? 'is-sunday' : ''}`}
                   onClick={() => setSelectedDay(day)}
                 >
-                  {(timetable.days[lang] || timetable.days.en)[day]}
+                  {(activeTimetable.days[lang] || activeTimetable.days.en)[day]}
                 </button>
               ))}
             </div>
             <div className="timetable-group">
-              <h4 className="timetable-group-label">{timetable.morningLabel[lang] || timetable.morningLabel.en}</h4>
+<h4 className="timetable-group-label">{activeTimetable.morningLabel[lang] ||
+                activeTimetable.morningLabel.en}</h4>
               <table className="timetable-table">
                 <thead>
                   <tr>
@@ -257,7 +278,7 @@ export default function Calendar() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(timetable.periods || [])
+                  {((activeTimetable.periods || []))
                     .filter((period) => period.day === selectedDay && period.session === 'morning' && (selectedClass === 'All' || String(period.class) === selectedClass))
                     .map((period, index) => (
                       <tr key={index}>
@@ -270,7 +291,8 @@ export default function Calendar() {
               </table>
             </div>
             <div className="timetable-group">
-              <h4 className="timetable-group-label">{timetable.afternoonLabel[lang] || timetable.afternoonLabel.en}</h4>
+<h4 className="timetable-group-label">{activeTimetable.afternoonLabel[lang] ||
+                activeTimetable.afternoonLabel.en}</h4>
               <table className="timetable-table">
                 <thead>
                   <tr>
@@ -280,7 +302,7 @@ export default function Calendar() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(timetable.periods || [])
+                  {(activeTimetable.periods || [])
                     .filter((period) => period.day === selectedDay && period.session === 'afternoon' && (selectedClass === 'All' || String(period.class) === selectedClass))
                     .map((period, index) => (
                       <tr key={index}>

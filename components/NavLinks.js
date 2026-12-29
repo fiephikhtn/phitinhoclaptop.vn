@@ -3,7 +3,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CLASS_IDS } from '../data/classes';
 import { useLanguage } from '../lang/LanguageProvider';
-import { canonicalSegment, classPath, isClassAreaPath, salePath, simplePath } from '../lang/paths';
+import {
+  canonicalSegment,
+  classPath,
+  isClassAreaPath,
+  salePath,
+  simplePath,
+  segment,
+} from '../lang/paths';
 import NavDropdown from './NavDropdown';
 import { HomeNavIcon } from './NavIcons';
 
@@ -24,6 +31,18 @@ export default function NavLinks() {
       <NavDropdown label={t.nav.sale} active={canonPath.startsWith('/sale/')} alignEnd>
         <Link className="has-icon" href={salePath(lang, 'laptops')} aria-current={canonPath.startsWith('/sale/laptops') ? 'page' : undefined}>
           {t.nav.laptops}
+        </Link>
+        <Link
+          className="has-icon"
+          href={`${salePath(lang, 'laptops')}${segment(lang, 'categories')}/`}
+          aria-current={
+            canonPath.startsWith('/sale/laptops/categories/') ||
+            canonPath.startsWith('/ban-hang/laptop/danh-muc/')
+              ? 'page'
+              : undefined
+          }
+        >
+          {t.nav.categories}
         </Link>
         <Link className="has-icon" href={salePath(lang, 'devices')} aria-current={canonPath.startsWith('/sale/devices') ? 'page' : undefined}>
           {t.nav.devices}

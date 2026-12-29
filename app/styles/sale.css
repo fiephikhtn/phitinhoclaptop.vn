@@ -251,6 +251,7 @@
 }
 
 .laptop-product-details {
+  display: grid;
   min-width: 0;
   padding: 14px;
 }
@@ -269,7 +270,7 @@
 
 /* Laptop quick view popup */
 .laptop-quickview-btn {
-  justify-self: start;
+  justify-self: center;
   padding: 10px 16px;
   color: var(--ink);
   font: inherit;
@@ -417,4 +418,61 @@
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.5;
+}
+
+/* Laptop category listing */
+.laptop-categories {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.laptop-category {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--grid);
+  border-top: 4px solid var(--hl);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.laptop-category:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgb(23 40 59 / 14%);
+}
+
+.laptop-category h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.laptop-category p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.laptop-category-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.laptop-category-link {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.laptop-category-link:hover {
+  text-decoration: underline;
 }

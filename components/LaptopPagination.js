@@ -2,15 +2,17 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { LAPTOP_PRODUCTS } from '@/data/usedLaptops';
+import { useLaptopProducts } from '../lib/useLaptopProducts';
 import { useLanguage } from '../lang/LanguageProvider';
 import LaptopQuickView from './LaptopQuickView';
+import AddToCartButton from './AddToCartButton';
 import { PrevIcon, NextIcon } from './NavIcons';
 
 const PAGE_SIZE = 4;
 
 export default function LaptopPagination() {
   const { t } = useLanguage();
+  const { products: LAPTOP_PRODUCTS } = useLaptopProducts();
   const [page, setPage] = useState(0);
   const [quickView, setQuickView] = useState(null);
   const pageCount = Math.ceil(LAPTOP_PRODUCTS.length / PAGE_SIZE);
@@ -33,6 +35,7 @@ export default function LaptopPagination() {
               <button type="button" className="laptop-quickview-btn" onClick={() => setQuickView(laptop)}>
                 {t.pageTitle.laptopsQuickView}
               </button>
+              <AddToCartButton product={laptop} />
             </div>
           </li>
         ))}

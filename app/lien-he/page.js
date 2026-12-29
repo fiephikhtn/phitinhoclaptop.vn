@@ -17,8 +17,8 @@ export default function ContactPage() {
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           {' '}hoặc gọi <a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE}</a>. Điền biểu mẫu dưới đây, ứng dụng email của bạn sẽ mở với tiêu đề và nội dung đã soạn sẵn.
         </p>
-        <ContactForm />
       </section>
+      <ContactForm />
     </>
   );
 }

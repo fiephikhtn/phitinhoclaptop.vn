@@ -27,6 +27,7 @@ export const vi = {
     register: 'Đăng ký',
     contact: 'Liên hệ',
     search: 'Tìm kiếm',
+    categories: 'Danh mục',
     student: 'Tài Khoản',
     downloads: 'Tải về',
     logout: 'Đăng xuất',
@@ -114,6 +115,7 @@ export const vi = {
   subjects: sub.vi.subjects,
   quiz: qui.vi.quiz,
   contactForm: ctc.vi.contactForm,
+  cart: lap.vi.cart,
 };
 
 export default vi;

@@ -6,6 +6,7 @@ import NavLinks from './NavLinks';
 import LanguageSwitcher from './LanguageSwitcher';
 import AccountDropdown from './AccountDropdown';
 import { SearchIcon } from './NavIcons';
+import { CartIcon } from './CartIcon';
 import { useLanguage } from '../lang/LanguageProvider';
 import { simplePath } from '../lang/paths';
 
@@ -26,6 +27,7 @@ export default function Header() {
         </form>
         <div className="header-actions">
           <LanguageSwitcher />
+          <CartIcon />
           <AccountDropdown />
         </div>
         <NavLinks />

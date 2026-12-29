@@ -10,6 +10,7 @@ import Calendar from '../components/CalendarClient';
 import { LanguageProvider } from '../lang/LanguageProvider';
 import AuthProvider from '../components/AuthProvider';
 import NotificationProvider from '../components/NotificationProvider';
+import CartProvider from '../components/CartProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -124,21 +125,23 @@ export default function RootLayout({ children }) {
         <DocumentTitle />
         <NotificationProvider>
           <AuthProvider>
-            <Header />
-            <div className="page-with-sidebar">
-              <main>
-                <Breadcrumbs />
-                {children}
-              </main>
-              <aside className="page-sidebar" aria-label="Lịch">
-                <Calendar />
-              </aside>
-            </div>
-            <BackToTop />
-            <Footer />
+            <CartProvider>
+              <Header />
+              <div className="page-with-sidebar">
+                <main>
+                  <Breadcrumbs />
+                  {children}
+                </main>
+                <aside className="page-sidebar" aria-label="Lịch">
+                  <Calendar />
+                </aside>
+              </div>
+              <BackToTop />
+              <Footer />
+            </CartProvider>
           </AuthProvider>
         </NotificationProvider>
-        </LanguageProvider>
+      </LanguageProvider>
       </body>
     </html>
   );

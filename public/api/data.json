@@ -1,0 +1,1422 @@
+{
+  "source": "data",
+  "count": 5,
+  "data": {
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": {
+          "en": "Grade 3 Math Exercises",
+          "vi": "Bài tập Toán lớp 3"
+        },
+        "description": {
+          "en": "Addition, subtraction, multiplication and division practice for grade 3.",
+          "vi": "Bài tập cộng, trừ, nhân, chia cho lớp 3."
+        },
+        "file": "/files/Phieu_Bai_Tap_Toan_Lop_3_Dat_Tinh_Va_Giai_Toan.pdf",
+        "category": {
+          "en": "Mathematics",
+          "vi": "Toán học"
+        },
+        "classId": 3,
+        "requiredRole": "student",
+        "size": "240 KB",
+        "updatedAt": "2026-12-15"
+      },
+      {
+        "id": "doc-2",
+        "title": {
+          "en": "Informatics Review Guide",
+          "vi": "Hướng dẫn ôn tập Tin học"
+        },
+        "description": {
+          "en": "Files, folders, Scratch projects and device basics for grades 1–7.",
+          "vi": "Tệp, thư mục, dự án Scratch và cơ bản thiết bị cho lớp 1–7."
+        },
+        "file": "/files/guide-informatics-review.pdf",
+        "category": {
+          "en": "Informatics",
+          "vi": "Tin học"
+        },
+        "classId": null,
+        "requiredRole": "student",
+        "size": "512 KB",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "doc-3",
+        "title": {
+          "en": "Grade 5 HTML Basics Worksheet",
+          "vi": "Tập HTML cơ bản lớp 5"
+        },
+        "description": {
+          "en": "Headings, paragraphs, links and images worksheet.",
+          "vi": "Tập bài tiêu đề, đoạn văn, liên kết và hình ảnh."
+        },
+        "file": "/files/grade5-html-basics.pdf",
+        "category": {
+          "en": "Informatics",
+          "vi": "Tin học"
+        },
+        "classId": 5,
+        "requiredRole": "student",
+        "size": "180 KB",
+        "updatedAt": "2026-10-05"
+      },
+      {
+        "id": "doc-4",
+        "title": {
+          "en": "Teacher Answer Keys",
+          "vi": "Đáp án giáo viên"
+        },
+        "description": {
+          "en": "Answer keys and grading rubrics for mock exams.",
+          "vi": "Đáp án và thang chấm thi thử."
+        },
+        "file": "/files/teacher-answer-keys.pdf",
+        "category": {
+          "en": "Reference",
+          "vi": "Tham khảo"
+        },
+        "classId": null,
+        "requiredRole": "teacher",
+        "size": "320 KB",
+        "updatedAt": "2026-09-10"
+      },
+      {
+        "id": "doc-5",
+        "title": {
+          "en": "School Administration Handbook",
+          "vi": "Sách hướng dẫn quản trị"
+        },
+        "description": {
+          "en": "Policies, user management and system configuration.",
+          "vi": "Quy chế, quản lý người dùng và cấu hình hệ thống."
+        },
+        "file": "/files/admin-handbook.pdf",
+        "category": {
+          "en": "Administration",
+          "vi": "Quản trị"
+        },
+        "classId": null,
+        "requiredRole": "admin",
+        "size": "840 KB",
+        "updatedAt": "2026-08-01"
+      }
+    ],
+    "messages": {
+      "en": {
+        "validation": {
+          "required": "This field is required.",
+          "invalidEmail": "Please enter a valid email address.",
+          "tooShort": "Must be at least {min} characters."
+        },
+        "auth": {
+          "emailNotRegistered": "This account is not registered. Please register before logging in.",
+          "invalidPassword": "Invalid email or password.",
+          "emailRequired": "Email is required.",
+          "passwordRequired": "Password is required.",
+          "loginSuccess": "Logged in successfully. Welcome back!",
+          "registerSuccess": "Your account has been created successfully.",
+          "logout": "You have been logged out."
+        },
+        "form": {
+          "submitError": "Please check the fields marked below and try again.",
+          "success": "Operation completed successfully."
+        }
+      },
+      "vi": {
+        "validation": {
+          "required": "Trường này là bắt buộc.",
+          "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+          "tooShort": "Phải có ít nhất {min} ký tự."
+        },
+        "auth": {
+          "emailNotRegistered": "Tài khoản chưa được đăng ký. Vui lòng đăng ký trước khi đăng nhập.",
+          "invalidPassword": "Email hoặc mật khẩu không đúng.",
+          "emailRequired": "Email là bắt buộc.",
+          "passwordRequired": "Mật khẩu là bắt buộc.",
+          "loginSuccess": "Đăng nhập thành công. Chào mừng bạn quay lại!",
+          "registerSuccess": "Tài khoản của bạn đã được tạo thành công.",
+          "logout": "Bạn đã đăng xuất."
+        },
+        "form": {
+          "submitError": "Vui lòng kiểm tra lại các trường được đánh dấu bên dưới và thử lại.",
+          "success": "Hoạt động đã hoàn tất thành công."
+        }
+      }
+    },
+    "notifications": {
+      "en": {
+        "auth": {
+          "loginSuccess": "Logged in successfully. Welcome back!",
+          "registerSuccess": "Your account has been created successfully.",
+          "logout": "You have been logged out.",
+          "invalidCredentials": "Invalid email or password.",
+          "emailNotRegistered": "This account is not registered. Please register before logging in.",
+          "emailAlreadyRegistered": "Email already registered.",
+          "missingFields": "Please fill in all fields."
+        },
+        "form": {
+          "validationError": "Please check the fields marked below and try again.",
+          "success": "Operation completed successfully."
+        },
+        "session": {
+          "sessionExpired": "Your session has expired. Please log in again."
+        }
+      },
+      "vi": {
+        "auth": {
+          "loginSuccess": "Đăng nhập thành công. Chào mừng bạn quay lại!",
+          "registerSuccess": "Tài khoản của bạn đã được tạo thành công.",
+          "logout": "Bạn đã đăng xuất.",
+          "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+          "emailNotRegistered": "Tài khoản chưa được đăng ký. Vui lòng đăng ký trước khi đăng nhập.",
+          "emailAlreadyRegistered": "Email đã được đăng ký.",
+          "missingFields": "Vui lòng điền đầy đủ thông tin."
+        },
+        "form": {
+          "validationError": "Vui lòng kiểm tra lại các trường được đánh dấu bên dưới và thử lại.",
+          "success": "Hoạt động đã hoàn tất thành công."
+        },
+        "session": {
+          "sessionExpired": "Phiên làm việc của bạn đã hết hạn. Vui lòng đăng nhập lại."
+        }
+      }
+    },
+    "timetable": {
+      "title": {
+        "en": "Timetable",
+        "vi": "Thời Khoá Biểu"
+      },
+      "morningLabel": {
+        "en": "Morning",
+        "vi": "Sáng"
+      },
+      "afternoonLabel": {
+        "en": "Afternoon",
+        "vi": "Chiều"
+      },
+      "days": {
+        "en": {
+          "Mon": "Mon",
+          "Tue": "Tue",
+          "Wed": "Wed",
+          "Thu": "Thu",
+          "Fri": "Fri",
+          "Sat": "Sat",
+          "Sun": "Sun"
+        },
+        "vi": {
+          "Mon": "Thứ 2",
+          "Tue": "Thứ 3",
+          "Wed": "Thứ 4",
+          "Thu": "Thứ 5",
+          "Fri": "Thứ 6",
+          "Sat": "Thứ 7",
+          "Sun": "CN"
+        }
+      },
+      "periods": [
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Chào cờ"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Âm nhạc(C.Trinh)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Thể dục (T.Thắng)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "TNXH(T.Sang)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Đạo đức(T.Sang)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Tiếng Anh(C.Thắm)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tiếng Anh(C.Thắm)"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Tiếng Việt"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 1
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 1
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Chào cờ"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Mon",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Tiếng Anh-nhu"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "ra choi"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Tue",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Wed",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Thu",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Fri",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sat",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "07:00 - 07:35",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "07:40 - 08:15",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "08:15 - 08:35",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "08:40 - 09:15",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "morning",
+          "time": "09:15 - 09:55",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:00 - 14:35",
+          "subject": {
+            "en": "Mathematics",
+            "vi": "Toán"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:35 - 14:55",
+          "subject": {
+            "en": "English",
+            "vi": "Tiếng Anh"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "14:55 - 15:30",
+          "subject": {
+            "en": "Practice",
+            "vi": "Thực hành"
+          },
+          "class": 3
+        },
+        {
+          "day": "Sun",
+          "session": "afternoon",
+          "time": "15:35 - 16:10",
+          "subject": {
+            "en": "Informatics",
+            "vi": "Tin học"
+          },
+          "class": 3
+        }
+      ]
+    },
+    "user": [
+      {
+        "id": "u-teacher-demo",
+        "name": "Le Van A",
+        "email": "teacher@example.com",
+        "password": "teacher123",
+        "role": "teacher",
+        "createdAt": "2026-12-21T00:00:00.000Z"
+      },
+      {
+        "id": "u-admin-demo",
+        "name": "Nguyen Thi B",
+        "email": "dtphi777@gmail.com",
+        "password": "admin@123",
+        "role": "admin",
+        "createdAt": "2026-12-21T00:00:00.000Z"
+      }
+    ]
+  }
+}

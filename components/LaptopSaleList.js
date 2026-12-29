@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../lang/LanguageProvider';
-import { LAPTOP_PRODUCTS } from '@/data/usedLaptops';
+import { useLaptopProducts } from '../lib/useLaptopProducts';
 import LaptopQuickView from './LaptopQuickView';
+import AddToCartButton from './AddToCartButton';
 import { PrevIcon, NextIcon } from './NavIcons';
 
 const PAGE_SIZE_PC = 3;
@@ -13,25 +14,29 @@ const PAGE_SIZE_MOBILE = 1;
 
 export default function LaptopSaleList() {
   const { t } = useLanguage();
+  const { products: LAPTOP_PRODUCTS } = useLaptopProducts();
   const [start, setStart] = useState(0);
   const [windowWidth, setWindowWidth] = useState(1024);
+  const [mounted, setMounted] = useState(false);
   const [quickView, setQuickView] = useState(null);
 
   useEffect(() => {
+    setMounted(true);
     const handleResize = () => setWindowWidth(window.innerWidth);
     setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const effectiveWidth = mounted ? windowWidth : 1024;
   const pageSize =
-    windowWidth > 1000
+    effectiveWidth > 1000
       ? PAGE_SIZE_PC
-      : windowWidth > 560
+      : effectiveWidth > 560
       ? PAGE_SIZE_TABLET
       : PAGE_SIZE_MOBILE;
 
-  const isPc = windowWidth > 1000;
+  const isPc = effectiveWidth > 1000;
   const maxStart = Math.max(0, LAPTOP_PRODUCTS.length - pageSize);
 
   // PC jumps by pageSize → page count is ceil(length / pageSize)
@@ -79,6 +84,7 @@ export default function LaptopSaleList() {
               <button type="button" className="laptop-quickview-btn" onClick={() => setQuickView(laptop)}>
                 {t.pageTitle.laptopsQuickView}
               </button>
+              <AddToCartButton product={laptop} />
             </div>
           </li>
         ))}

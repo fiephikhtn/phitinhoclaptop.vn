@@ -22,20 +22,42 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="auth-form contact-form" onSubmit={handleSubmit}>
+    <form className="auth-form contact-form" onSubmit={handleSubmit} noValidate>
       <label>
         {t.contactForm.name}
-        <input name="name" type="text" autoComplete="name" placeholder={t.contactForm.namePlaceholder} required />
+        <input
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          placeholder={t.contactForm.namePlaceholder}
+          aria-required="true"
+        />
       </label>
       <label>
         {t.contactForm.email}
-        <input name="email" type="email" autoComplete="email" placeholder={t.contactForm.emailPlaceholder} required />
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder={t.contactForm.emailPlaceholder}
+          aria-required="true"
+        />
       </label>
       <label>
         {t.contactForm.message}
-        <textarea name="message" rows={6} placeholder={t.contactForm.messagePlaceholder} required />
+        <textarea
+          name="message"
+          rows={6}
+          required
+          placeholder={t.contactForm.messagePlaceholder}
+          aria-required="true"
+        />
       </label>
-      <button className="auth-button" type="submit">{t.contactForm.send}</button>
+      <button className="auth-button" type="submit">
+        {t.contactForm.send}
+      </button>
       {sent && (
         <p className="auth-notice" role="status">
           {formatText(t.contactForm.sentNotice, { email: CONTACT_EMAIL })}

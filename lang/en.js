@@ -27,6 +27,7 @@ export const en = {
     register: 'Register',
     contact: 'Contact',
     search: 'Search',
+    categories: 'Categories',
     student: 'Account',
     downloads: 'Downloads',
     logout: 'Log out',
@@ -114,6 +115,7 @@ export const en = {
   subjects: sub.en.subjects,
   quiz: qui.en.quiz,
   contactForm: ctc.en.contactForm,
+  cart: lap.en.cart,
 };
 
 export default en;

@@ -38,8 +38,8 @@ export default function Home() {
       </section>
       <section className="home-contact" aria-labelledby="home-contact-heading">
         <h2 id="home-contact-heading" className="home-contact-title">{t.contactForm.title}</h2>
-        <ContactForm />
       </section>
+      <ContactForm />
     </div>
   );
 }
